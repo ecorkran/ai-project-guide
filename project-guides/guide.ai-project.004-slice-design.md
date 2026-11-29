@@ -9,7 +9,7 @@ dependsOn:
   - guide.ai-project.process.md
   - guide.ai-project.003-slice-planning.md
 dateCreated: 20250101
-dateUpdated: 20260914
+dateUpdated: 20261129
 ---
 
 #### Summary
@@ -72,6 +72,9 @@ The design should bridge the gap between high-level architecture and concrete ta
 - Include sections that are relevant to this slice. Omit sections that don't apply.
 - A migration slice may not need UI Specifications or API Contracts. A UI slice may not need Database Schema. Use judgment.
 - The template below is comprehensive; it is not a mandatory checklist. Every section marked "(if applicable)" should be included only when relevant.
+
+##### Edge Cases Go in Test Cases
+The design's prose covers the main path and real decisions only. An edge case of behavior the design decides goes in `### Test Cases` (under Success Criteria) as one line: the case and the expected result. List only cases that happen in normal use or that would lose or corrupt data; skip unlikely ones. This applies to review findings too: resolve an edge-case finding with a line, not a paragraph.
 
 #### Slice Design Structure
 

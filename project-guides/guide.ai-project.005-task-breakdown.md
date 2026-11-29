@@ -10,7 +10,7 @@ dependsOn:
   - guide.ai-project.003-slice-planning.md
   - guide.ai-project.004-slice-design.md
 dateCreated: 20260217
-dateUpdated: 20261124
+dateUpdated: 20261129
 ---
 
 #### Summary
@@ -48,7 +48,7 @@ lld: user/slices/nnn-slice.{slice-name}.md
 dependencies: [list-of-prerequisite-slices]
 projectState: brief description of current state
 dateCreated: YYYYMMDD
-dateUpdated: YYYYMMDD
+dateUpdated: 20261129
 status: not_started
 ---
 
@@ -95,6 +95,7 @@ AI agents executing tasks lack the mental continuity a human developer maintains
 - **Test infrastructure first.** If the slice requires new test scaffolding (conftest, fixtures, test utilities), that task must appear before any implementation tasks that will be tested.
 - **Pair implementation with tests.** Each implementation task or logical group of closely related implementation tasks must be immediately followed by its corresponding test task. Never batch all tests at the end.
 - **Tests gate forward progress.** A test task's success criteria must pass before subsequent implementation tasks begin. This is implicit in sequential ordering — place the test task between the implementation it validates and the next implementation that depends on it.
+- **Cover the design's Test Cases.** Each line in the slice design's `### Test Cases` section becomes a test in the test task for the behavior it covers, never a task of its own.
 - **Pure TDD is not required.** Writing tests before implementation (red-green-refactor) is acceptable but not mandated. The minimum expectation is that tests are written and passing immediately after their corresponding implementation, within the same logical unit of work.
 
 **Example ordering (correct):**

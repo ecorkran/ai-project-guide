@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.23] - 2026-11-29
+
+### Changed
+- Slice-design template gains an optional `### Test Cases` section under Success Criteria: one line per edge case, giving the case and expected result. The slice-design guide tells the writer to put edge cases there instead of designing them in prose, listing only cases that happen in normal use or would lose or corrupt data. The task-breakdown guide maps each line to a test in the test task for that behavior. Requested by squadron.
+
 ## [0.22.22] - 2026-11-24
 
 ### Changed

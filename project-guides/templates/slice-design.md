@@ -154,6 +154,10 @@ This section bridges the gap between abstract success criteria and concrete proo
 
 If a command doesn't exist yet, say so. If a workflow requires manual steps, list them.
 
+### Test Cases
+<!-- optional: omit when the slice has no edge case worth listing -->
+One line per edge case of behavior this design decides: the case and the expected result. Each becomes a test in the task breakdown. Do not design edge cases in prose.
+
 ## Risk Assessment
 <!-- optional: omit for low-risk slices with no genuine, non-trivial risks -->
 ### Technical Risks

@@ -2,12 +2,21 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261124
+dateUpdated: 20261129
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261129
+
+**Session**: Test Cases section in slice designs (v0.22.23)
+
+### Completed
+- v0.22.23: slice-design template gains an optional `### Test Cases` section, the slice-design guide tells the writer to list edge cases there instead of designing them in prose, and the task-breakdown guide maps each line to a test. Requested by squadron, whose review loops were growing designs to 500 lines.
 
 ---
 
