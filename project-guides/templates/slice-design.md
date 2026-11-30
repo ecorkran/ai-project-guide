@@ -74,6 +74,11 @@ What components, features, and functionality are included in this slice? What is
 <!-- required -->
 Give each decision its own heading with a status line directly under it. Status is `decided` or `pending-pm`. A design with any `pending-pm` line anywhere in the document is not complete and cannot move to Phase 5; take pending decisions to the Project Manager before the phase ends, never to the implementer.
 
+Use `pending-pm` only for a real choice that changes behavior, scope, stored data or another slice's contract. Write it as one plain question that says what changes with each answer. These are never `pending-pm`:
+- A change to what the architecture or slice plan says: edit that document to match and commit it with the design. It needs no approval.
+- A note with no question in it: delete it.
+- A check that cannot run from this machine (another host, an account it is not signed in to): do not make it a precondition. Add one line saying the check happens when the work reaches that environment.
+
 ### D1 — {decision title}
 Status: decided
 - What was decided and why

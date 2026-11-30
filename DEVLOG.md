@@ -2,12 +2,21 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261129
+dateUpdated: 20261130
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261130
+
+**Session**: Narrow `pending-pm` in slice designs (v0.22.24)
+
+### Completed
+- v0.22.24: slice-design template limits `pending-pm` to real choices, each written as one question, and says what to do instead with parent-document changes, notes and checks this machine cannot run. Requested by amoeba on the PM's behalf, after a design parked already-decided amendments and an unrunnable check as pending.
 
 ---
 

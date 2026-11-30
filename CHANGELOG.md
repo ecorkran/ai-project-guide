@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.24] - 2026-11-30
+
+### Changed
+- Slice-design template narrows `pending-pm` to a real choice that changes behavior, scope, stored data or another slice's contract, written as one plain question that says what changes with each answer. Changes to the architecture or slice plan are edited and committed with the design, notes with no question are deleted, and checks that cannot run from this machine become one line saying when they happen. Requested by amoeba.
+
 ## [0.22.23] - 2026-11-29
 
 ### Changed
