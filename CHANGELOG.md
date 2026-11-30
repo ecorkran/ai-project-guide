@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.26] - 2026-11-30
+
+### Changed
+- `BLOCKED:` is limited to five reasons: unauthorized spending, missing credentials or access, an unauthorized deploy, release, or merge or push to `main`, an action that cannot be undone, and a change of scope or of another slice's or repo's contract. For anything else the agent fixes it, notes the decision under the task and continues, and a failed verification step no longer stops the steps that do not depend on it. The permissiveness fragments point to this list; `cautious` also keeps its confirmation stops. The git rules lose the catch-all "if in doubt, STOP"; their specific stops remain. Requested by amoeba on the Project Manager's behalf.
+
 ## [0.22.25] - 2026-11-30
 
 ### Changed

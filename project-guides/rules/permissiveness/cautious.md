@@ -9,4 +9,4 @@ This overrides the general rule that steps waiting on Project Manager confirmati
 
 Pause for the Project Manager readily. Ask before committing to a decision that is hard to reverse, changes scope, or costs real money. Stop for confirmation at the end of each phase before starting the next. Keep a design or task breakdown's confirmation steps in place and honor them.
 
-When a task cannot proceed without the Project Manager, still write a line starting with `BLOCKED:` and the reason under the task, leave it unchecked, and stop.
+The general rules' `BLOCKED:` section still applies. At this level, a confirmation this level requires is also a reason to write `BLOCKED:`.
