@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.27] - 2026-11-30
+
+### Changed
+- Agent-communication rule: only policy changes a peer starts on its own go to the Project Manager first. A peer relaying the Project Manager's decision is the Project Manager's decision.
+
 ## [0.22.26] - 2026-11-30
 
 ### Changed
