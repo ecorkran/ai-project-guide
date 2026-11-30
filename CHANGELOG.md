@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.25] - 2026-11-30
+
+### Changed
+- Slice-design template requires one heading and `Status:` line per pending question and bans catch-all "open items" sections, which carry no `Status:` line and slip past the design check. From Context Forge's review of v0.22.24.
+
 ## [0.22.24] - 2026-11-30
 
 ### Changed

@@ -16,6 +16,7 @@ Internal work log for ai-project-guide development. See `CHANGELOG.md` for relea
 **Session**: Narrow `pending-pm` in slice designs (v0.22.24)
 
 ### Completed
+- v0.22.25: one heading and `Status:` line per pending question, no catch-all "open items" sections, because Context Forge's design gate reads only `Status:` lines.
 - v0.22.24: slice-design template limits `pending-pm` to real choices, each written as one question, and says what to do instead with parent-document changes, notes and checks this machine cannot run. Requested by amoeba on the PM's behalf, after a design parked already-decided amendments and an unrunnable check as pending.
 
 ---
