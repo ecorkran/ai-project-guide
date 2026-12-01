@@ -2,12 +2,21 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261130
+dateUpdated: 20261201
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261201
+
+**Session**: Failed release tag cleanup (v0.22.28)
+
+### Completed
+- v0.22.28: release skill template deletes a failed, unpublished release's tag before tagging the next version, because amoeba's v0.2.15 tag sat on GitHub until the PM removed it by hand. Requested by amoeba on the PM's behalf.
 
 ---
 
