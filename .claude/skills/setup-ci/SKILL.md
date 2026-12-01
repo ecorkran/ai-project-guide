@@ -129,7 +129,23 @@ For a patch, state the chosen version in one line and proceed.
 4. Run <check commands from ci.yml>. Any failure stops the release; CI would block the publish anyway. These only check: if formatting or lint fails, stop, fix it in its own commit, and start the release again.
 5. Commit: `<commit type>: bump version to X.Y.Z`.
 
-## 5. Tag and push
+## 5. Delete a failed release's tag [registry]
+
+A tag whose CI failed before publishing is replaced by this release, so remove it before tagging. Check the tag for the version you started from, with `gh run list --workflow ci.yml --branch <that tag> --json status,conclusion`. Skip this step if the tag does not exist or its run succeeded. If its run is still going, stop.
+
+If its run failed or was cancelled, check <registry> first, using `<registry check command>` with that version:
+
+- Published: keep the tag.
+- Not found: delete it on the remote and locally. Invoking this skill is the user's request to delete it.
+
+  ```
+  git push origin --delete refs/tags/<failed tag>
+  git tag -d <failed tag>
+  ```
+
+- Any other error from the check: stop. It does not show the version is missing.
+
+## 6. Tag and push
 
 Invoking this skill is the user's request to push.
 
@@ -139,7 +155,7 @@ git push
 git push --tags
 ```
 
-## 6. Watch CI
+## 7. Watch CI
 
 [registry] The `publish` job in `.github/workflows/ci.yml` runs only on the tag and needs every test job to pass. A red test job means nothing publishes, silently. A tag alone is not a release: it is not done until <registry> shows the new version.
 [no registry] CI must be green on the tagged commit.
