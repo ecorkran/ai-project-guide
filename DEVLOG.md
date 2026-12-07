@@ -13,10 +13,10 @@ Internal work log for ai-project-guide development. See `CHANGELOG.md` for relea
 
 ## 20261207
 
-**Session**: What an instruction covers (unreleased)
+**Session**: What an instruction covers (v0.22.29)
 
 ### Completed
-- One rule in `rules/general.md` for what a Project Manager instruction covers, and every passage that contradicted it changed or pointed at it. Sessions were refusing to review their own work, and others were starting phases nobody named. Requested by amoeba on the PM's behalf; amoeba drops its own copy of the rule once this ships.
+- v0.22.29: one rule in `rules/general.md` for what a Project Manager instruction covers, and every passage that contradicted it changed or pointed at it. Sessions were refusing to review their own work, and others were starting phases nobody named. Requested by amoeba on the PM's behalf; amoeba drops its own copy of the rule once this ships.
 
 ---
 

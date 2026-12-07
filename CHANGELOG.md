@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.29] - 2026-12-07
+
 ### Changed
 - General rules gain "What an Instruction Covers", the one statement of where named work ends. Named work includes its review, real fixes, check-offs and commit; a pipeline the Project Manager started covers all its phases; a short reply approves only what was asked; the next phase is never implied. LLM spend, live tests and pipeline runs are pre-authorized only inside named work.
 - Agents run the review of what they produced, code review included, unless a pipeline is running the work. This reverses the earlier rule that agents never start reviews. Merging still has to be named or covered by a pipeline.
