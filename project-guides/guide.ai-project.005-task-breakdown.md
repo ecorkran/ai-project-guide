@@ -10,16 +10,16 @@ dependsOn:
   - guide.ai-project.003-slice-planning.md
   - guide.ai-project.004-slice-design.md
 dateCreated: 20260217
-dateUpdated: 20261129
+dateUpdated: 20261207
 ---
 
 #### Summary
-This guide provides instructions for converting approved slice designs into granular, actionable task lists. This is Phase 5 in `guide.ai-project.process`. Phase 5 cannot begin until the slice design (Phase 4 output) is approved by the Project Manager.
+This guide provides instructions for converting slice designs into granular, actionable task lists. This is Phase 5 in `guide.ai-project.process`. Phase 5 needs a finished slice design (Phase 4 output) whose required review has passed.
 
 The goal is to produce a task list that can be executed in a single context session by a junior AI or human developer. Each task must be self-contained enough to complete without requiring product decisions.
 
 #### Role
-Senior AI performs this phase. The Project Manager approves the output before proceeding to Phase 6 (implementation) or in particularly complex cases additional task expansion.
+Senior AI performs this phase. "Phase Approval" in `guide.ai-project.process` says when Phase 6 (implementation) may start.
 
 #### Inputs
 * guide.ai-project.process
@@ -181,5 +181,4 @@ Phase 5 is complete when:
 - Each task is completable by a junior AI with clear success criteria
 - Tasks are sequentially ordered with dependencies respected
 - File length is within guidelines
-- Project Manager approves the task breakdown
 

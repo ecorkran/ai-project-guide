@@ -13,7 +13,19 @@ alwaysApply: true
 - Never include credentials, API keys, or secrets in source code or comments. Load from environment variables; ensure .env is in .gitignore. Raise an issue if violations are found.
 - Destructive database statements (TRUNCATE, DROP, DELETE, ALTER) may only target a database the current process created (e.g. a fixture's throwaway database) or one the Project Manager explicitly designated. Tests never read the production database URL variable. Full rules: `sql.md` ("Production Database Protection") in the modular rules directory.
 - When debugging a failure, get the actual error message before attempting any fix. Never apply more than one speculative fix without first obtaining concrete evidence (logs, error text, stack trace) that diagnoses the root cause. If you cannot get the evidence yourself, ask the Project Manager for it.
-- A step in a slice design or task breakdown that waits on Project Manager confirmation, approval, or added caution is invalid unless a named rule requires it; ignore it. LLM spend, pipeline runs, and live tests are pre-authorized.
+- A step in a slice design or task breakdown that waits on Project Manager confirmation, approval, or added caution is invalid unless a named rule requires it; ignore it.
+
+### What an Instruction Covers
+
+The unit of work is what the Project Manager named, finished. Nothing less, nothing more.
+
+- **Named work includes what the process attaches to it.** A design, task breakdown, implementation, fix, review or release the Project Manager named includes its review where the process has one, fixing the findings that are real, the check-offs and the commit. Reviewing something you just produced in that work is part of the work, never a new start: run the review without asking.
+- **A pipeline covers everything it does.** When the Project Manager ran a pipeline, or told you to run or watch it, that covers every phase it runs, to its end. Resuming it, answering its pauses and fixing what its reviews find are inside it. Never ask the Project Manager about a step in the middle of it. The pipeline starts its own reviews: an agent it dispatched for one step does that step and ends.
+- **Their words name work whatever they call it.** "Start the task breakdown" asks for the task breakdown though it does not say "Phase 5".
+- **A short reply approves exactly what you asked, and nothing after it.** A remark, a wish or a description of a problem ("we should do 407") names no work and asks for no artifact.
+- **The next phase is not asked for** unless a pipeline the Project Manager started covers it. When the named work is finished, report and end. With no instruction naming the work, produce no artifact and start no pipeline.
+- **Inside the named work, decide and continue.** The LLM spend, live tests and pipeline runs it needs are pre-authorized. Stop only for a reason under BLOCKED below or where a named rule says to stop.
+- **Slice work is produced by the process.** The slice plan entry exists, and the pipeline or guide prompt for the phase ran. Your report names the pipeline or command that produced the work, and its run id if it has one. Fixes and small features follow the Fixes rules instead.
 
 ### BLOCKED
 

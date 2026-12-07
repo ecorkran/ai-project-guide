@@ -8,7 +8,7 @@ description: Phase 3 playbook for breaking work into manageable vertical slices.
 dependsOn:
   - guide.ai-project.process.md
 dateCreated: 20250101
-dateUpdated: 20260324
+dateUpdated: 20261207
 ---
 
 #### Summary
@@ -282,4 +282,3 @@ Phase 3 is complete when:
 - [ ] Each slice has clear success criteria
 - [ ] Migration slices (if any) each leave the system in a working state
 - [ ] Slice plan document is created in the correct location with proper frontmatter
-- [ ] Project Manager approves the slice plan

@@ -6,14 +6,14 @@ audience: [human, ai]
 description: Master process guide describing roles and the slice-based workflow.
 dependsOn: []
 dateCreated: 20250101
-dateUpdated: 20261011
+dateUpdated: 20261207
 ---
 
 #### Overview
 This document describes our AI project planning methodology and structure. Projects are organized into architectural initiatives, each broken into vertical slices that can be designed and implemented independently. This reduces complexity, improves context management, and enables AI agents to reliably execute implementation work when given properly structured context.
 
 #### Roles
-- **Project Manager & Tech Lead**: Typically a human. Oversees overall project direction, coordinates tasks, and makes key decisions. May delegate approval authority for specific phases (see Phase Approval below).
+- **Project Manager & Tech Lead**: Typically a human. Oversees overall project direction, coordinates tasks, and makes key decisions. Approves phases by naming the work (see Phase Approval below).
 - **Architect** (Human or AI): Provides high-level strategy, architecture design, and brainstorming support. Typically a frontier model with extended reasoning capabilities, or a senior human engineer.
 - **Researcher** (AI): A deep reasoning or research-specialized model used for investigation, analysis, and complex problem exploration.
 - **Senior AI (Agents)**: Specialized AI agents or tools (e.g., Claude Code, Cursor, Cline) capable of advanced tasks — code generation, advanced logic, or system design.
@@ -26,14 +26,9 @@ Note: Multiple roles can be combined in a single contributor (human or AI), and 
 #### Project Phases
 
 ##### Phase Approval
-Each phase has an approval authority that must sign off before proceeding to the next phase. By default, the Project Manager & Tech Lead approves all phases. However, the Project Manager may delegate approval authority:
+The Project Manager approves a phase by naming it, or by starting a pipeline that covers it. No separate sign-off is needed, and finishing one phase does not approve the next. `rules/general.md` ("What an Instruction Covers") is the one statement of what an instruction includes, reviews among it.
 
-- **Phases 0–2** (strategic decisions): Normally require human PM approval.
-- **Phases 3–5** (design and planning execution): May be approved by an AI Architect when operating under established patterns and clear architectural direction.
-- **Phase 6** (execution): May self-validate via tests and CI when automation pipelines are in place.
-- **Phase 7** (review and integration): Reviews are started and closed by the PM or the orchestrating pipeline, never by the implementing agent. After review passes, the merge and close-out may self-validate for routine integrations.
-
-**Review gates.** When `cf next` or any workflow check reports that a slice, task, or code review is required before proceeding, that is the approval mechanism above in action. The correct response is to stop and report to the Project Manager. Do not start the review yourself: the Project Manager or the orchestrating pipeline (for example squadron) runs reviews. Never edit frontmatter to clear the gate. In particular, `review: none` in a slice-design's frontmatter is a Project Manager declaration that exempts the slice from all slice-scoped reviews; agents must not add it, must not run `cf check --set-review-none`, and must not carry it over from another document used as a template. The one exception is the project's standing fixes slice (see Fixes below), which is `review: none` by definition: an agent creating it sets that field.
+**Review gates.** When `cf next` or any workflow check reports that a slice, task, or code review is required before proceeding, the review comes before the next phase. If the artifact belongs to the work you were given, run its review and fix the real findings; when a pipeline (for example squadron) is running the work, the pipeline does this. If it belongs to other work, report the gate and leave it. Never edit frontmatter to clear the gate. In particular, `review: none` in a slice-design's frontmatter is a Project Manager declaration that exempts the slice from all slice-scoped reviews; agents must not add it, must not run `cf check --set-review-none`, and must not carry it over from another document used as a template. The one exception is the project's standing fixes slice (see Fixes below), which is `review: none` by definition: an agent creating it sets that field.
 
 **Front-load decisions.** A decision is due at the earliest phase that has the information to make it. Architecture owns any decision that crosses slices or touches process, configuration, or external systems. A phase is not complete while it holds a pending decision: take it to the Project Manager before the phase ends, never pass it down to the implementer. Automated pipelines cannot run work with a decision still embedded in it.
 
@@ -159,16 +154,16 @@ Slices are grouped under architectural initiatives, each with its own architectu
 
 6. **Phase 6: Slice Execution (AI/Human Collaboration)**
    - Tasks are assigned to the Senior AI or human developers. They will delegate tasks to Junior AIs or junior human developers.
-   - Work is committed on the slice branch. Phase 6 ends when every task is complete; the implementing agent does not start reviews or merge.
-   - An orchestrating pipeline may run Phases 6 and 7 as a single run, provided the pipeline engine (not the implementing agent) starts each review, decides from defined thresholds when review has passed, and performs the merge only after it has passed.
+   - Work is committed on the slice branch. Phase 6 ends when every task is complete, and the code review (Phase 7, step 1) follows as part of the same named work. Merging does not.
+   - An orchestrating pipeline may run Phases 6 and 7 as a single run, provided the pipeline engine (not the agent it dispatched) starts each review, decides from defined thresholds when review has passed, and performs the merge only after it has passed.
    - Outcome: _Working software increment for the slice, tested and committed on the slice branch._
 
 7. **Phase 7: Slice Integration (review, revise, merge)**
    Every slice goes through this phase once its tasks are complete.
    1. **Review and revise.** The slice gets one or more rounds of code review, each followed by revisions. Reviews may be manual or automated (for example, squadron pipelines).
       - Each code-review round gets one commit on the slice branch: the review file, the response, and the fixes from that round. Do not commit fixes one finding at a time.
-      - The Project Manager or the orchestrating pipeline starts each review and decides when review is done. The implementing agent never starts a review on its own, never picks how a review runs, and never decides that one round is enough.
-   2. **Merge.** After the code review has passed, merge the slice branch into the target per the Git Rules. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
+      - When a pipeline is running the slice, the pipeline starts each review and decides when review is done. Otherwise the agent that implemented the slice runs the review with the project's established review command, never its own read-through, and repeats rounds until the review passes.
+   2. **Merge.** The merge and close-out are done when the Project Manager names them (the integration, a merge or a release) or a pipeline they started covers them. After the code review has passed, merge the slice branch into the target per the Git Rules. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
    3. **Close out.**
       - Verify that slice dependencies and interfaces work as expected.
       - Update project documentation and architecture understanding where applicable.

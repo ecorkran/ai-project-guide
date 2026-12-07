@@ -9,7 +9,7 @@ dependsOn:
   - guide.ai-project.process.md
   - guide.ai-project.000-concept.md
 dateCreated: 20260323
-dateUpdated: 20260323
+dateUpdated: 20261207
 ---
 
 #### Summary
@@ -137,4 +137,3 @@ Phase 1 is complete when:
 - [ ] Each initiative has a base index, scope description, and dependency declaration
 - [ ] Index gap convention is documented
 - [ ] Cross-initiative dependencies are declared
-- [ ] Project Manager approves the initiative plan
