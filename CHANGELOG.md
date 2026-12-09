@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.30] - 2026-12-09
+
 ### Changed
 - Agents check off their own tasks in the task file. `task-checker` is for checking a whole task file against the code, such as work another agent did. This reverses the v0.20.5 rule that all check-offs are delegated.
 - `task-checker` no longer refers to a `task-analyzer` agent, which does not exist. An ambiguous item stays unchecked and is named in its summary.

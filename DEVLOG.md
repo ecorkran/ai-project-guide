@@ -2,12 +2,21 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261207
+dateUpdated: 20261209
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261209
+
+**Session**: Prompt-audit fixes (v0.22.30)
+
+### Completed
+- v0.22.30: fixes from a prompt audit run in squadron. Check-offs are done inline and `task-checker` is kept for checking a whole task file against the code, reversing v0.20.5. Removed the `task-analyzer` reference, the "cheap hacks" line and the Python 20-line function limit. `setup-ci` pushes only the release tag.
 
 ---
 
