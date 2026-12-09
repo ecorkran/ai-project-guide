@@ -1,6 +1,6 @@
 ---
 name: setup-ci
-description: "Set up CI for a project, and offer to generate its own /release skill. Detects the stack, writes .github/workflows/ci.yml from the guide's baseline and generates the project's own .agents/skills/release/SKILL.md (release process: version bump, tag, CI watch, registry check). Use when the user says \"set up CI\", \"add a release skill\", \"add a release process\", \"set up releases\", or when a project has no .github/workflows/ci.yml or release skill."
+description: "Set up CI for a project, and offer to generate its own /release skill. Detects the stack, writes .github/workflows/ci.yml from the guide's baseline and generates the project's own .claude/skills/release/SKILL.md (release process: version bump, tag, CI watch, registry check). Use when the user says \"set up CI\", \"add a release skill\", \"add a release process\", \"set up releases\", or when a project has no .github/workflows/ci.yml or release skill."
 ---
 
 # Set up CI and release
@@ -9,7 +9,7 @@ Run from the project root. Detect first, ask only about what can't be detected, 
 
 Baselines live in the guide at `project-documents/ai-project-guide/project-guides/ci/<lang>/ci.yml` (python, typescript). If the stack is another language, say there is no baseline yet and stop. Do not improvise one.
 
-If `.github/workflows/ci.yml` or `.agents/skills/release/SKILL.md` already exists, show what exists and ask before overwriting either.
+If `.github/workflows/ci.yml` or `.claude/skills/release/SKILL.md` already exists, show what exists and ask before overwriting either.
 
 ## 0. Prepare the project
 
@@ -81,7 +81,7 @@ Tell the user the one-time manual step for the publish target (PyPI trusted publ
 
 ## 3. Write the release skill
 
-Write the template below to `.agents/skills/release/SKILL.md`, with these changes:
+Write the template below to `.claude/skills/release/SKILL.md`, with these changes:
 
 - Fill the `<...>` slots from step 1.
 - Markers are `[cf]`, `[changelog]`, `[devlog]`, `[registry]`, and the inverse form `[no X]` for each (`[no registry]`, `[no changelog]`). A marker on a heading governs the whole step; an inline marker governs everything after it up to the next marker or the end of that list item or paragraph. Keep the marked text only if that thing exists (cf present, file present, registry present; `[no registry]` is kept only when there is none). Remove the markers themselves.
@@ -107,7 +107,7 @@ Run `cf next`. If it reports something unfinished (open review gate, unchecked t
 
 ## 2. Merge [cf]
 
-Read the target with `cf config get git.integration_branch` (empty means `main`). If the current branch is a slice branch not yet merged into the target, follow the merge steps in AGENTS.md (Git Rules). If already on the target with the work merged, skip this.
+Read the target with `cf config get git.integration_branch` (empty means `main`). If the current branch is a slice branch not yet merged into the target, follow the merge steps in CLAUDE.md (Git Rules). If already on the target with the work merged, skip this.
 
 ## 3. Pick the version
 
@@ -129,17 +129,33 @@ For a patch, state the chosen version in one line and proceed.
 4. Run <check commands from ci.yml>. Any failure stops the release; CI would block the publish anyway. These only check: if formatting or lint fails, stop, fix it in its own commit, and start the release again.
 5. Commit: `<commit type>: bump version to X.Y.Z`.
 
-## 5. Tag and push
+## 5. Delete a failed release's tag [registry]
+
+A tag whose CI failed before publishing is replaced by this release, so remove it before tagging. Check the tag for the version you started from, with `gh run list --workflow ci.yml --branch <that tag> --json status,conclusion`. Skip this step if the tag does not exist or its run succeeded. If its run is still going, stop.
+
+If its run failed or was cancelled, check <registry> first, using `<registry check command>` with that version:
+
+- Published: keep the tag.
+- Not found: delete it on the remote and locally. Invoking this skill is the user's request to delete it.
+
+  ```
+  git push origin --delete refs/tags/<failed tag>
+  git tag -d <failed tag>
+  ```
+
+- Any other error from the check: stop. It does not show the version is missing.
+
+## 6. Tag and push
 
 Invoking this skill is the user's request to push.
 
 ```
 git tag -a <tag> -m "<tag>"
 git push
-git push --tags
+git push origin <tag>
 ```
 
-## 6. Watch CI
+## 7. Watch CI
 
 [registry] The `publish` job in `.github/workflows/ci.yml` runs only on the tag and needs every test job to pass. A red test job means nothing publishes, silently. A tag alone is not a release: it is not done until <registry> shows the new version.
 [no registry] CI must be green on the tagged commit.

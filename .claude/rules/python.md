@@ -33,7 +33,7 @@ paths:
 - One class per file for models/services; group related tiny utilities in `utils.py` or specific modules.
 
 #### Functions & Error Handling
-- Small, single-purpose functions (max 20 lines preferred)
+- Small, single-purpose functions
 - Use early returns (`guard clauses`) to flatten nesting.
 - Explicit exception handling: catch specific exception types (`ValueError`, `KeyError`), never bare `except:` and never `except Exception: pass`. Every `try/except` must either (a) re-raise after logging at ERROR level via `logger.exception`, (b) handle a specific exception type with an inline comment justifying why swallowing is correct (e.g., `except ConnectionClosed: pass` for normal socket teardown), or (c) be a documented top-level handler at a process boundary. Swallowed exceptions are bugs by default; the `BLE` ruff rule set enforces this mechanically.
 - Use `try/except` blocks narrowly around the specific line that might fail.
