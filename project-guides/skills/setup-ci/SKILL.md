@@ -152,7 +152,7 @@ Invoking this skill is the user's request to push.
 ```
 git tag -a <tag> -m "<tag>"
 git push
-git push --tags
+git push origin <tag>
 ```
 
 ## 7. Watch CI

@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Agents check off their own tasks in the task file. `task-checker` is for checking a whole task file against the code, such as work another agent did. This reverses the v0.20.5 rule that all check-offs are delegated.
+- `task-checker` no longer refers to a `task-analyzer` agent, which does not exist. An ambiguous item stays unchecked and is named in its summary.
+- `setup-ci` release skill template pushes only the release tag (`git push origin <tag>`), not `--tags`.
+- General rules: "build after all changes" applies only when the project has a build step. Removed the "cheap hacks" line.
+- Python rules no longer state a 20-line function limit; the general rules' ~50 lines is the one limit.
+
 ## [0.22.29] - 2026-12-07
 
 ### Changed

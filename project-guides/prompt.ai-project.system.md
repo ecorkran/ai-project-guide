@@ -369,7 +369,7 @@ Use the following as overview input when needed.  Primary input is the task file
 
 Commit at each checkpoint marked in the task file (look for lines starting with `**Commit**:`). Use the commit message provided. If the task file has no markers, commit at the end of each top-level task before moving to the next. Commit only at those points, never per sub-item.
 
-Order at each commit point: implement, then run the `task-checker` agent, then commit, so the check-offs and any notes are in the commit. Never make a commit that only checks boxes or only adds notes.
+Order at each commit point: implement, then check off the tasks, then commit, so the check-offs and any notes are in the commit. Never make a commit that only checks boxes or only adds notes.
 
 Do not merge the slice branch or push during this phase, even if a task item says to. Merging happens in Phase 7, after code review passes. Pushing happens only when the Project Manager asks. If the task file contains a merge or push step, leave it unchecked and tell the Project Manager.
 {{#if targetBranch}}
@@ -380,7 +380,7 @@ Work carefully and sequentially through the tasks, ensuring that each task is ve
 
 If you encounter a failing test, an ambiguous requirement, or a design decision not covered by the slice design, diagnose or decide it, write one line under the task saying what you decided, and continue. Stop only for a reason in the general rules' BLOCKED section. Do not make more than three attempts at a failing approach before changing the approach.
 
-After completing each task, delegate checklist updates to the `task-checker` agent rather than editing task files inline. This keeps your context focused on implementation. If task-checker is unavailable, check off tasks directly. Check off only items you have verified as done. Leave unfinished items unchecked, including when work stops to wait for the Project Manager.
+After completing each task, check it off in the task file. Check off only items you have verified as done. Leave unfinished items unchecked, including when work stops to wait for the Project Manager.
 
 ###### Completion
 After completing all tasks, perform the following steps:
@@ -395,10 +395,10 @@ After completing all tasks, perform the following steps:
 4. Update CHANGELOG.md in project root
 - if file does not exist, create it as described in project-guides/templates/changelog-format.md
 
-5. Make one closing commit for steps 1-4 (walkthrough, check fixes, frontmatter status, CHANGELOG), after the `task-checker` update. The check in step 2 runs before this commit, never after it.
+5. Make one closing commit for steps 1-4 (walkthrough, check fixes, frontmatter status, CHANGELOG), after the check-offs. The check in step 2 runs before this commit, never after it.
 
 ###### Notes: 
-- Delegate all checklist updates to the `task-checker` agent rather than editing task file checkboxes inline. If task-checker is unavailable, check off tasks directly; never leave completed tasks unchecked. Check off only items you have verified as done. Leave unfinished items unchecked, including when work stops to wait for the Project Manager.
+- Check off completed tasks in the task file; never leave completed tasks unchecked. Check off only items you have verified as done. Leave unfinished items unchecked, including when work stops to wait for the Project Manager.
 - Ignore case sensitivity in all file and directory names.
 - Use the directory-structure and file-naming-conventions guides.
 - If you are missing required information or referenced files, STOP and obtain
