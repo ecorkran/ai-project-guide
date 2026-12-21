@@ -153,11 +153,14 @@ project: {project}
 parent: {path to slice plan}
 dependencies: [list-of-prerequisite-slices]
 interfaces: [list-of-slices-that-depend-on-this]
+effort: 1
 dateCreated: YYYYMMDD
 dateUpdated: YYYYMMDD
 status: not_started
 ---
 ```
+
+`effort` is required for new slice designs: an integer from 1 to 5 on the slice-plan relative-effort scale, set by the design author. It estimates the design's current scope, not the slice-plan estimate. Scope-change updates are described in `guide.ai-project.004-slice-design`.
 
 Body template and section schema: `project-guides/templates/slice-design.md`. Sections marked `<!-- required -->` there are enforced by `cf validate design`.
 

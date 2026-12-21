@@ -7,7 +7,7 @@ dependencies: [yaml-schema-standardization]
 projectState: "Documentation-only guide repo; cf accepts effort, but design validation needs the guide installed at its consumer-project path."
 dateCreated: 20261221
 dateUpdated: 20261221
-status: not_started
+status: in_progress
 ---
 
 ## Context Summary
@@ -20,13 +20,13 @@ status: not_started
 
 ## Tasks
 
-- [ ] **Task 1: Add the effort field to the canonical slice-design schema**
+- [x] **Task 1: Add the effort field to the canonical slice-design schema**
   - **Objective:** Define the required design-stage estimate in `file-naming-conventions.md`.
-  - [ ] Add `effort` to the canonical `slice-design` frontmatter example.
-  - [ ] State that it is an author-set integer from 1 to 5 for the design's current scope, distinct from the slice-plan estimate.
+  - [x] Add `effort` to the canonical `slice-design` frontmatter example.
+  - [x] State that it is an author-set integer from 1 to 5 for the design's current scope, distinct from the slice-plan estimate.
   - **Success Criteria:**
-    - [ ] The canonical schema defines `effort` and its range and meaning.
-    - [ ] `cf validate frontmatter` accepts the new design frontmatter.
+    - [x] The canonical schema defines `effort` and its range and meaning.
+    - [x] `cf validate frontmatter` accepts the new design frontmatter.
   - **Files:** `file-naming-conventions.md`
   - **Commit**: `docs: add design effort to canonical schema`
 
