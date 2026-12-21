@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Clarify configurable guide sources and the preserved per-target IDE rule override workflow for #49.
+
 ## [0.22.30] - 2026-12-09
 
 ### Changed

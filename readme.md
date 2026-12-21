@@ -13,7 +13,7 @@ AI Project Guide is a structured methodology and set of guides for AI-assisted s
 
 **Works with:** Claude Code, Cursor, GitHub Copilot, OpenAI Codex, and any AI coding tool that reads project files.
 
-> **Installed into a project?** If you're reading this inside `project-documents/ai-project-guide/`, this directory is installed and managed by [Context Forge](https://github.com/ecorkran/context-forge) (`cf`). It is overwritten on `cf guides update`; any edits made here will be lost. Put project-specific customizations, including new subdirectories as needed, under `project-documents/user/` instead.
+> **Installed into a project?** If you're reading this inside `project-documents/ai-project-guide/`, this directory is installed and managed by [Context Forge](https://github.com/ecorkran/context-forge) (`cf`). It is overwritten on `cf guides update`; any edits made here will be lost. Put project-specific guide content under `project-documents/user/`. For IDE rule overrides, use the target-specific generated files described below.
 >
 > If your project's CI checks out this repo as a git submodule, add `submodules: recursive` to your checkout step (e.g. `actions/checkout`) or the guide content will be missing in CI.
 
@@ -45,6 +45,8 @@ The guide lands at `project-documents/ai-project-guide/`. Your project-specific 
 cf guides update
 ```
 
+From the project root, set `guide.source` to your fork's repository URL with `cf config set guide.source <repository-url>`. `cf guides update` then uses that source. For a one-time override, use `cf guides update --source <url|path.tgz>`.
+
 ### IDE Rules Setup
 
 `cf init` runs this for you. To change targets or refresh later:
@@ -56,7 +58,9 @@ cf setup-ide copilot   # .github/ + AGENTS.md
 cf setup-ide agents    # AGENTS.md only (aliases: openai, codex)
 ```
 
-This assembles the rules from `project-guides/rules/` into the format your tool expects. Always-on rules are inlined; language- and tool-specific rules stay scoped by file pattern, so a React project isn't handed the Python rules. `--dry-run` previews the changes. You can customize the generated files afterward — they're yours.
+This assembles the rules from `project-guides/rules/` into the format your tool expects. Always-on rules are inlined; language- and tool-specific rules stay scoped by file pattern, so a React project isn't handed the Python rules. `--dry-run` previews the changes.
+
+For project-specific rule overrides, edit the generated target-specific rule files: `.github/instructions/` for Copilot, `.claude/rules/` for Claude Code, or `.cursor/rules/` for Cursor. `cf setup-ide` keeps edited files and warns on later runs; remove an edited file to accept the guide's current version. Use `--force` to back up and replace edited files. See [the setup-ide manifest documentation](readme.setup-ide.md#install-manifest-and-cleanup) for details.
 
 See [readme.setup-ide.md](readme.setup-ide.md) for what each target writes and the frontmatter contract.
 
@@ -156,7 +160,7 @@ Paths written *inside* the guides assume the installed layout — the guide livi
 | `project-documents/ai-project-guide/project-guides/rules/` | `project-guides/rules/` |
 | `project-documents/ai-project-guide/tool-guides/` | `tool-guides/` |
 
-Strip the `project-documents/ai-project-guide/` prefix and the path resolves. Rules are edited at `project-guides/rules/`; `setup-ide` compiles them into the generated artifacts (`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`, etc.), so edit the source, never the generated copy.
+Strip the `project-documents/ai-project-guide/` prefix and the path resolves. When contributing to this repository, edit rules at `project-guides/rules/`; `setup-ide` compiles them into generated artifacts (`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`, etc.), so edit the source, not the generated copy. In a consuming project, the installed source is managed by `cf guides update`; use the target-specific generated files above for project-specific IDE rule overrides.
 
 
 ## License
