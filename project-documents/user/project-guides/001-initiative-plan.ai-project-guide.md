@@ -4,7 +4,7 @@ layer: project
 project: ai-project-guide
 source: none
 dateCreated: 20261011
-dateUpdated: 20261011
+dateUpdated: 20261221
 status: in_progress
 ---
 
@@ -19,7 +19,7 @@ None. This project has no concept document. The plan was written after the fact 
 ## Initiatives
 
 1. [x] **(100) Guide Foundations** — Early restructuring of the guide: prompt optimization (slice 100) and the move from subtree to submodule plus the private → user rename (slice 105). Done before initiative plans existed, so it has no architecture document. Dependencies: None (foundation). Status: complete
-2. [x] **(110) Schema and Phases Update** — Canonical YAML frontmatter schemas per docType, phase renumbering, the Initiative Plan phase, and analysis skill extraction. [110-arch.schema-and-phases-update.md](../architecture/110-arch.schema-and-phases-update.md). Dependencies: [100]. Status: complete
+2. [ ] **(110) Schema and Phases Update** — Canonical YAML frontmatter schemas per docType, phase renumbering, the Initiative Plan phase, analysis skill extraction, and the slice-design effort metadata follow-up (114). [110-arch.schema-and-phases-update.md](../architecture/110-arch.schema-and-phases-update.md). Dependencies: [100]. Status: in_progress
 3. [ ] **(120) Guide Tooling** — The scripts the guide ships and runs in consumer projects (setup-ide first), and the test and lint setup needed to change them safely. [120-arch.guide-tooling.md](../architecture/120-arch.guide-tooling.md). Dependencies: None. Status: in_progress
 
 <!-- Status takes only: not_started | in_progress | complete | deferred | deprecated -->
