@@ -30,13 +30,13 @@ status: in_progress
   - **Files:** `file-naming-conventions.md`
   - **Commit**: `docs: add design effort to canonical schema`
 
-- [ ] **Task 2: Add the effort field to the slice-design template**
+- [x] **Task 2: Add the effort field to the slice-design template**
   - **Objective:** Ensure new slice designs include the design-stage estimate.
-  - [ ] Add an integer example for `effort` to `project-guides/templates/slice-design.md`.
-  - [ ] Tell authors to replace the example with their own estimate; do not imply a default.
+  - [x] Add an integer example for `effort` to `project-guides/templates/slice-design.md`.
+  - [x] Tell authors to replace the example with their own estimate; do not imply a default.
   - **Success Criteria:**
-    - [ ] The template contains `effort` in its frontmatter.
-    - [ ] The template explains that the example must be replaced with an estimate from 1 to 5.
+    - [x] The template contains `effort` in its frontmatter.
+    - [x] The template explains that the example must be replaced with an estimate from 1 to 5.
   - **Files:** `project-guides/templates/slice-design.md`
   - **Commit**: `docs: add effort to slice design template`
 

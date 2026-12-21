@@ -5,6 +5,7 @@ project: {project}
 parent: {path to the slice plan this slice comes from}
 dependencies: [list-of-prerequisite-slices]
 interfaces: [list-of-slices-that-depend-on-this]
+effort: 1
 dateCreated: YYYYMMDD
 dateUpdated: YYYYMMDD
 status: not_started
@@ -17,6 +18,8 @@ TEMPLATE for Phase 4 slice designs. Canonical section schema for
 How to use:
 - Copy this file to user/slices/nnn-slice.{slice-name}.md and substitute
   every {placeholder}. Do not copy frontmatter from a sibling design.
+- Replace the example `effort` value with the design author's estimate,
+  an integer from 1 to 5 on the slice-plan relative-effort scale.
 - A heading followed by `<!-- required -->` must appear in the finished
   document, at the same level, with the same text.
 - A heading followed by `<!-- optional: ... -->` may be omitted entirely
