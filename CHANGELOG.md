@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Allow Project Manager-authorized code review in the current Copilot session, with accurate reviewer and scope disclosure.
+
 ## [0.22.30] - 2026-12-09
 
 ### Changed

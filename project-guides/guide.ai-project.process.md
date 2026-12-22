@@ -6,7 +6,7 @@ audience: [human, ai]
 description: Master process guide describing roles and the slice-based workflow.
 dependsOn: []
 dateCreated: 20250101
-dateUpdated: 20261207
+dateUpdated: 20261222
 ---
 
 #### Overview
@@ -162,7 +162,8 @@ Slices are grouped under architectural initiatives, each with its own architectu
    Every slice goes through this phase once its tasks are complete.
    1. **Review and revise.** The slice gets one or more rounds of code review, each followed by revisions. Reviews may be manual or automated (for example, squadron pipelines).
       - Each code-review round gets one commit on the slice branch: the review file, the response, and the fixes from that round. Do not commit fixes one finding at a time.
-      - When a pipeline is running the slice, the pipeline starts each review and decides when review is done. Otherwise the agent that implemented the slice runs the review with the project's established review command, never its own read-through, and repeats rounds until the review passes.
+      - When a pipeline is running the slice, the pipeline starts each review and decides when review is done. Otherwise the agent that implemented the slice runs the review with the project's established review command and repeats rounds until the review passes.
+      - When no pipeline is running, the Project Manager may instead authorize a review in the current Copilot session, including by the implementing agent. Record the actual reviewer, review method, scope, findings and limitations in the review artifact; do not describe an implementing agent's review as independent. Repeat review after fixes until it passes before integration.
    2. **Merge.** The merge and close-out are done when the Project Manager names them (the integration, a merge or a release) or a pipeline they started covers them. After the code review has passed, merge the slice branch into the target per the Git Rules. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
    3. **Close out.**
       - Verify that slice dependencies and interfaces work as expected.
