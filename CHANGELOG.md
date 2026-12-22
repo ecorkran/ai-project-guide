@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.31] - 2026-12-22
+
 ### Changed
 - Agents pick the release version themselves (patch by default, minor only for a new user-facing feature or significant AI capability), state it in one line and continue. `git.md` and the `setup-ci` release skill template no longer wait for the PM to confirm a minor.
 - `general.md`: new rule, do not stop to ask what you can conclude. A step the agent just called automatable, inside the asked-for work, it does.
@@ -22,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Git stops now come with recovery steps: an unregistered worktree, a target checked out in another worktree, a Phase 7 merge failure, and sync conflicts. Scratch branches the agent created get deleted when their work is done.
 - Peer rules: when a peer starts a release, push or merge on its own, that is a `BLOCKED:` line only if it is on the BLOCKED list. "Denied" means refused by the PM or by the permission system.
 - `setup-ci`: proposes the package name, adds missing `.gitignore` basics and commits its output. The generated release skill fixes local failures and retries, finishes unfinished work that belongs to the release, and waits for a running CI instead of stopping.
+- PM decisions of 2026-12-22. Once a slice's code review passes, the agent merges it into the target, `main` included. Pushing `main` still waits for a release or the PM. A worktree branch merges into its integration branch once its slices are merged. The "do not delete branches" rule is gone. Phases 0-2 are the only phases where asking the PM is part of the work: Phase 3 no longer asks. The `autonomous` permissiveness text covers any named work, not just phases.
 - Smaller items: debugging evidence is fetched rather than asked for, a project's non-production dev database is allowed for destructive statements, a status that doesn't fit takes the closest value, and `review: none` is stated once.
 
 ## [0.22.30] - 2026-12-09

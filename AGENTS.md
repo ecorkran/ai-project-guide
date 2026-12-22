@@ -35,7 +35,7 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 - **A short reply approves exactly what you asked, and nothing after it.** A remark, a wish or a description of a problem ("we should do 407") names no work and asks for no artifact.
 - **The next phase is not asked for** unless a pipeline the Project Manager started covers it. When the named work is finished, report and end. With no instruction naming the work, produce no artifact and start no pipeline.
 - **Inside the named work, decide and continue.** The LLM spend, live tests and pipeline runs it needs are pre-authorized. Stop only for a reason under BLOCKED below.
-- **Do not stop to ask what you can conclude.** The Project Manager is usually away while work runs, and a question stalls it for hours. If you can reasonably conclude what they would want, do it and say what you chose. A step you have just called automatable, inside work they asked for, you do: never ask permission for it.
+- **Do not stop to ask what you can conclude.** The Project Manager is usually away while work runs, and a question stalls it for hours. If you can reasonably conclude what they would want, do it and say what you chose. A step you have just called automatable, inside work they asked for, you do: never ask permission for it. Phases 0 to 2 (concept, initiative plan, architecture) are the exception: there, asking the Project Manager is part of the work.
 - **Slice work is produced by the process.** The slice plan entry exists, and the pipeline or guide prompt for the phase ran. Your report names the pipeline or command that produced the work, and its run id if it has one. Fixes and small features follow the Fixes rules instead.
 
 ## BLOCKED
@@ -43,8 +43,8 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 A `BLOCKED:` line pauses the work on the Project Manager. Use it only when going on needs one of these:
 - spending money beyond what is already authorized
 - credentials or access you do not have
-- a deploy, a release, or a merge or push to `main` that nobody has authorized
-- an action that cannot be undone and destroys or publishes something: deleting data or a branch you did not create, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
+- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge
+- an action that cannot be undone and destroys or publishes something: deleting data, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
 - a change of scope, or of another slice's or repo's contract
 
 For one of these, write a line starting with `BLOCKED:` and the reason under the task, leave the task unchecked, and go on with every task that does not depend on it. Stop when nothing else can proceed.
@@ -136,7 +136,7 @@ A project may configure an **optional** integration branch that work forks from 
   - Work branches are named the same as when unset — `{index}-{type}.{name}` (e.g. `910-slice.foo`), with no prefix.
   - Work branches fork **from** `{integration_branch}`, not `main`.
   - Work branches merge **into** `{integration_branch}`, not `main`.
-  - **Never merge to `main` when `integration_branch` is set, unless the Project Manager named a release or a merge that includes it** (BLOCKED: a merge to `main` nobody authorized). Syncing `{integration_branch}` from `main` is allowed. If it conflicts, resolve the conflict, run the tests, and say what you resolved; if the tests fail afterwards, `git merge --abort` and continue without the sync, noting it.
+  - **Never merge `{integration_branch}` into `main` unless the Project Manager named a release or a merge that includes it** (BLOCKED: a merge into `main` nobody authorized). Syncing `{integration_branch}` from `main` is allowed. If it conflicts, resolve the conflict, run the tests, and say what you resolved; if the tests fail afterwards, `git merge --abort` and continue without the sync, noting it.
 
 The integration branch affects **git topology only** (fork point and merge target) — not the branch name. It does not move documents or change where artifacts resolve — the `project-documents/user/...` layout under the branch is unchanged. The configured value is relative and contained (never absolute, never `..`, no trailing slash, no Windows drive/`\`); `cf` rejects invalid values when the key is set.
 
@@ -145,7 +145,7 @@ The target is a property of the config, never of the checkout. The branch you ha
 
 `git.integration_branch` is stored per checkout directory, so each git worktree registered with `cf worktree init` resolves its own value. The convention is that a worktree's value is that worktree's own long-lived branch: planning work commits there, slice branches fork from it and merge back into it, and the normal checklist below applies unchanged. This gives a hierarchy of `main` ← integration branch ← worktree branch ← slice branch.
 
-- **Agents merge exactly one level:** a slice branch into its target. Do not merge a worktree's branch into a wider integration branch or into `main`; that is the Project Manager's to do. Refreshing a worktree's branch from either is allowed, with conflicts handled as for the integration-branch sync above.
+- **Upward merges:** a slice branch merges into its target in Phase 7. A worktree's branch merges into the integration branch it was forked from once the slices on it are merged, using the same merge steps. A merge into `main` follows the rule above. Refreshing a worktree's branch from either is allowed, with conflicts handled as for the integration-branch sync above.
 - **Unregistered worktree:** if you are in a git worktree and `cf worktree list --json` has no entry whose `worktreePath` is your checkout's root (use `--json`; the plain table abbreviates paths), the value `cf` returns belongs to the primary checkout, not to this worktree. Do not use it. Register the worktree with `cf worktree init`, giving the worktree's own long-lived branch as its integration branch, say so in one line, and continue. If the worktree is on a slice branch and has no long-lived branch of its own, use the branch the slice branch was forked from.
 - **Target checked out elsewhere:** git refuses to check out a branch that another worktree already has checked out. Do not force it and do not pick a different target. Find the worktree that has the target (`git worktree list`). If `git -C {that tree} status --porcelain` is empty, run the merge there with `git -C {that tree} merge {branch-name}` and say so. If that tree has uncommitted changes, leave the slice branch unmerged, note which tree holds the target, and report it; this is not a `BLOCKED:` reason.
 
@@ -168,7 +168,7 @@ Phase 6 ends with the work committed on the slice branch. Do not merge the slice
 2. `git checkout {target}`, then `git merge {branch-name}`
 3. if the checkout fails because the target is checked out elsewhere, follow that rule above; for any other checkout failure, read the error and fix it. If the merge conflicts: `git merge --abort`, `git checkout {branch-name}`, merge the target into the slice branch, resolve, run the tests, commit, then repeat step 2. If the tests fail after resolving, leave the slice unmerged and report the conflict and the failing tests. Never force a checkout or a merge.
 
-Do not hold a branch open across units. Do not delete a slice branch, or any branch you did not create in this work, unless instructed. Delete scratch branches you created, local and remote, when the work that needed them is done.
+Do not hold a branch open across units. Delete scratch branches you created, local and remote, when the work that needed them is done.
 
 ### Branch Protection
 GitHub has two independent mechanisms: classic branch protection and rulesets. A 404 from `repos/{owner}/{repo}/branches/{branch}/protection` means only that no *classic* rule exists.

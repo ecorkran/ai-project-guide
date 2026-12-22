@@ -218,7 +218,7 @@ We're working in our guide.ai-project.process, Phase 3: Slice Planning. Use `gui
 **Parent document** 
 1. Architecture document (`user/architecture/nnn-arch.{name}.md`) — for architecture-level planning
 
-Your role is Architect as described in the Process Guide. Work with the Project Manager to:
+Your role is Architect as described in the Process Guide. Do the following:
 
 1. Identify the planning context (architecture-level) per the guide
 2. Identify foundation work, functional slices, migration/refactoring slices, and integration work as applicable
@@ -243,7 +243,7 @@ status: not_started
 ```markdown
 Use enough slices to completely define the scope of the parent document. Consider functional requirements only. Ignore non-functional requirements. Avoid speculative risk projections. Do not include calendar or time-based estimates.
 
-When defining slices, focus on slice independence and clear value delivery (user value, developer value, or architectural enablement). Each slice must leave the system in a working state when complete. If you have all required inputs and sufficient information, proceed with slice planning. If not, request required information from the Project Manager.
+When defining slices, focus on slice independence and clear value delivery (user value, developer value, or architectural enablement). Each slice must leave the system in a working state when complete. If the parent architecture document is missing, report that and end. Decide anything else yourself and note it in the plan.
 
 Note: This is a design and planning task, not a coding task.
 ```

@@ -24,7 +24,7 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 - **A short reply approves exactly what you asked, and nothing after it.** A remark, a wish or a description of a problem ("we should do 407") names no work and asks for no artifact.
 - **The next phase is not asked for** unless a pipeline the Project Manager started covers it. When the named work is finished, report and end. With no instruction naming the work, produce no artifact and start no pipeline.
 - **Inside the named work, decide and continue.** The LLM spend, live tests and pipeline runs it needs are pre-authorized. Stop only for a reason under BLOCKED below.
-- **Do not stop to ask what you can conclude.** The Project Manager is usually away while work runs, and a question stalls it for hours. If you can reasonably conclude what they would want, do it and say what you chose. A step you have just called automatable, inside work they asked for, you do: never ask permission for it.
+- **Do not stop to ask what you can conclude.** The Project Manager is usually away while work runs, and a question stalls it for hours. If you can reasonably conclude what they would want, do it and say what you chose. A step you have just called automatable, inside work they asked for, you do: never ask permission for it. Phases 0 to 2 (concept, initiative plan, architecture) are the exception: there, asking the Project Manager is part of the work.
 - **Slice work is produced by the process.** The slice plan entry exists, and the pipeline or guide prompt for the phase ran. Your report names the pipeline or command that produced the work, and its run id if it has one. Fixes and small features follow the Fixes rules instead.
 
 ### BLOCKED
@@ -32,8 +32,8 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 A `BLOCKED:` line pauses the work on the Project Manager. Use it only when going on needs one of these:
 - spending money beyond what is already authorized
 - credentials or access you do not have
-- a deploy, a release, or a merge or push to `main` that nobody has authorized
-- an action that cannot be undone and destroys or publishes something: deleting data or a branch you did not create, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
+- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge
+- an action that cannot be undone and destroys or publishes something: deleting data, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
 - a change of scope, or of another slice's or repo's contract
 
 For one of these, write a line starting with `BLOCKED:` and the reason under the task, leave the task unchecked, and go on with every task that does not depend on it. Stop when nothing else can proceed.

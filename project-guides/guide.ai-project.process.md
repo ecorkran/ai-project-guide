@@ -149,7 +149,7 @@ Slices are grouped under architectural initiatives, each with its own architectu
 
 6. **Phase 6: Slice Execution (AI/Human Collaboration)**
    - Tasks are assigned to the Senior AI or human developers. They will delegate tasks to Junior AIs or junior human developers.
-   - Work is committed on the slice branch. Phase 6 ends when every task is complete, and the code review (Phase 7, step 1) follows as part of the same named work. Merging does not.
+   - Work is committed on the slice branch. Phase 6 ends when every task is complete, and the code review and merge (Phase 7, steps 1 and 2) follow as part of the same named work.
    - An orchestrating pipeline may run Phases 6 and 7 as a single run, provided the pipeline engine (not the agent it dispatched) starts each review, decides from defined thresholds when review has passed, and performs the merge only after it has passed.
    - Outcome: _Working software increment for the slice, tested and committed on the slice branch._
 
@@ -158,7 +158,7 @@ Slices are grouped under architectural initiatives, each with its own architectu
    1. **Review and revise.** The slice gets one or more rounds of code review, each followed by revisions. Reviews may be manual or automated (for example, squadron pipelines).
       - Each code-review round gets one commit on the slice branch: the review file, the response, and the fixes from that round. Do not commit fixes one finding at a time.
       - When a pipeline is running the slice, the pipeline starts each review and decides when review is done. Otherwise the agent that implemented the slice runs the review with the project's established review command, never its own read-through, and repeats rounds until the review passes.
-   2. **Merge.** The merge and close-out are done when the Project Manager names them (the integration, a merge or a release) or a pipeline they started covers them. After the code review has passed, merge the slice branch into the target per the Git Rules. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
+   2. **Merge.** After the code review has passed, merge the slice branch into the target per the Git Rules, `main` included, without waiting to be asked. The review is part of the named implementation, and so is this merge. Pushing `main` is not: that waits for a release or the Project Manager. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
    3. **Close out.**
       - Verify that slice dependencies and interfaces work as expected.
       - Update project documentation and architecture understanding where applicable.

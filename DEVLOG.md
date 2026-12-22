@@ -2,12 +2,22 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261209
+dateUpdated: 20261222
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261222
+
+**Session**: PM hand-off rules (v0.22.31)
+
+### Completed
+- v0.22.31: agents pick release versions without asking. Applied the guide-side findings of squadron's PM-gates audit (audits/pm-gates-20261222). The BLOCKED list is closed, push and merge bans name the slice branch and the target, and the outlets that turned forbidden steps into PM chores are gone, along with the old stop-and-ask lines in Phases 3-7.
+- PM decisions (hub records 156, 158): reviewed slices merge automatically, `main` included, and pushing `main` still waits. The branch-deletion rule is removed. Worktree-to-integration merges are not PM-only. Phases 0-2 still gate. This supersedes the 20261018 scope note ("concepts and above may still wait").
 
 ---
 
