@@ -62,8 +62,10 @@ GitHub has two independent mechanisms: classic branch protection and rulesets. A
 #### Release Versioning
 Versions are MAJOR.MINOR.PATCH. What goes in the CHANGELOG does not decide the bump: a non-empty CHANGELOG, an `### Added` section, a new flag, option, parameter, config key, or check is never by itself a reason for a minor version.
 - **Patch** (the default): fixes, refinements to existing systems, new flags/options/parameters/config keys, new checks or warnings, guide and documentation changes.
-- **Minor**: only a new user-facing feature or a significant new AI capability. Propose it in one line with the reason; the Project Manager confirms before any files change.
+- **Minor**: only a new user-facing feature or a significant new AI capability.
 - **Major**: only when the Project Manager explicitly asks for it.
+
+Pick the bump yourself, state the version and the reason in one line, and continue. Never ask the Project Manager to confirm a version number.
 
 #### Commit Messages
 Use semantic commit prefixes. The goal is a readable `git log --oneline`.

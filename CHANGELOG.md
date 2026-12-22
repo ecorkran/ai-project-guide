@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Agents pick the release version themselves (patch by default, minor only for a new user-facing feature or significant AI capability), state it in one line and continue. `git.md` and the `setup-ci` release skill template no longer wait for the PM to confirm a minor.
+- `general.md`: new rule, do not stop to ask what you can conclude. A step the agent just called automatable, inside the asked-for work, it does.
+
 ## [0.22.30] - 2026-12-09
 
 ### Changed
