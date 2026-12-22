@@ -155,9 +155,9 @@ This section bridges the gap between abstract success criteria and concrete proo
 
 - What commands can be run? (with example invocations and expected output)
 - What workflows become possible or testable end-to-end?
-- How does the user confirm it works? (a step-by-step "demo script")
+- The steps that confirm it works, each a command the implementing agent runs and checks (a step-by-step demo script).
 
-If a command doesn't exist yet, say so. If a workflow requires manual steps, list them.
+If a command doesn't exist yet, say so. A step no agent can run is allowed only for one of the five `BLOCKED:` reasons in the general rules: name the reason next to the step.
 
 ### Test Cases
 <!-- optional: omit when the slice has no edge case worth listing -->

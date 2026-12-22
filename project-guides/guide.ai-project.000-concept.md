@@ -9,7 +9,7 @@ dependsOn: [guide.ai-project.process.md]
 dateUpdated: 20260323
 ---
 
-This guide covers creating a Phase 0 Concept document as described in `guide.ai-project.process`. If you do not have access to the process guide, stop and request it from the Project Manager.
+This guide covers creating a Phase 0 Concept document as described in `guide.ai-project.process`. If the process guide is missing, install it with `cf guides update`. Stop only if that fails.
 
 ### Purpose
 

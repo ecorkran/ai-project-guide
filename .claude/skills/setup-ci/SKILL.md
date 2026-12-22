@@ -16,7 +16,7 @@ If `.github/workflows/ci.yml` or `.claude/skills/release/SKILL.md` already exist
 **No manifest.** No `pyproject.toml` and no `package.json` is normal right after onboarding. Offer to create a minimal skeleton and continue with step 1 once it is committed. If the user declines, stop.
 
 Python (uv):
-1. Ask for the package name and the minimum Python version. Do not pick either.
+1. Propose the repo directory name as the package name and ask for the minimum Python version in the same question that offers the skeleton. Do not choose the minimum version yourself.
 2. `uv init --package --name <pkg> --python <floor> --vcs none .`
 3. Replace the placeholder `description`. Remove the hello-world `[project.scripts]` entry and the generated `main()`.
 4. `uv add --dev ruff pyright pytest`
@@ -25,7 +25,7 @@ Python (uv):
 7. Run `ruff check`, `ruff format --check`, `pyright` and `pytest`, then commit the skeleton on its own (`chore: add project skeleton`).
 
 TypeScript (ESM, Vitest):
-1. Ask for the package name, the minimum Node major, and the package manager (npm or pnpm). Do not pick any of them. The `target` below needs Node 18 or newer; if the floor is lower, ask.
+1. Propose the repo directory name as the package name and ask for the minimum Node major and the package manager (npm or pnpm) in the same question that offers the skeleton. Do not choose the minimum version yourself. The `target` below needs Node 18 or newer; if the floor given is lower, say so in that question.
 2. `npm init -y` (npm) or `pnpm init` (pnpm), then in `package.json` set `name`, `"type": "module"`, `engines.node` to `>=<floor>`, `"exports": "./dist/index.js"` and `"files": ["dist"]`. For pnpm also set `"packageManager": "pnpm@<version>"` from `pnpm --version`. Replace the placeholder `description` and the default `test` script, and remove `main`.
 3. `npm i -D` (npm) or `pnpm add -D` (pnpm) with `typescript vitest eslint @eslint/js typescript-eslint @types/node`
 4. Write `tsconfig.json` with `"strict": true`, `"target": "ES2022"`, `"module": "NodeNext"`, `"outDir": "dist"` and `"include": ["src", "tests"]`. Write `tsconfig.build.json` that extends it, sets `"rootDir": "src"` (TypeScript 6 requires it, and it keeps `dist/index.js` flat), and includes only `src`. Lint needs the first to cover the tests.
@@ -34,7 +34,7 @@ TypeScript (ESM, Vitest):
 7. Add `src/index.ts` containing `export {};` and `tests/smoke.test.ts` that imports it. NodeNext requires the `.js` extension on relative imports even in `.ts` files (`../src/index.js`); that is correct, so leave a comment saying so.
 8. Run the four scripts with the chosen package manager, then commit the skeleton on its own (`chore: add project skeleton`).
 
-**.gitignore.** If `.gitignore` is missing, or lacks the stack's basics (python: `.venv/`, `__pycache__/`, `.env`; typescript: `node_modules/`, `dist/`, `.env`), offer the standard template for the stack from github/gitignore (`Python.gitignore` or `Node.gitignore`), plus `.env`. Merge into an existing file; never drop the user's own lines.
+**.gitignore.** If `.gitignore` is missing, or lacks the stack's basics (python: `.venv/`, `__pycache__/`, `.env`; typescript: `node_modules/`, `dist/`, `.env`), add the missing basics from the standard template for the stack in github/gitignore (`Python.gitignore` or `Node.gitignore`), plus `.env`, and say so. Merge into an existing file; never drop the user's own lines.
 
 ## 1. Detect
 
@@ -48,7 +48,7 @@ TypeScript (ESM, Vitest):
 | Tag | `<tag>` in the release skill: the tag format written with the literal placeholder `X.Y.Z` (so `vX.Y.Z` or `X.Y.Z`). The release fills in the real number at release time. |
 | Changelog | `CHANGELOG.md` (check the root, then `docs/`). Note whether it has `## [Unreleased]`. None: the release skill skips the changelog step. |
 | Devlog | `DEVLOG.md` at the root only. Ignore any other devlog, including `project-documents/DEVLOG.md`. None at the root: skip the devlog step without asking. |
-| Publish target | Always ask: PyPI, npm or none. A manifest name does not mean the project is published. If a workflow already has a publish job, offer its target as the default. |
+| Publish target | Ask: PyPI, npm or none, unless an existing workflow already has a publish job; then use its target and show it in the list. A manifest name does not mean the project is published. |
 | Package name | `name` from the manifest. It can differ from the repo name. |
 | Project | `<project>` in the release skill: the package name, or the repo directory name when there is none. |
 | Registry | `<registry>` in the release skill: `PyPI` or `npm`, from the publish target. None: the `[registry]` text is removed. |
@@ -62,9 +62,9 @@ TypeScript (ESM, Vitest):
 | Integration branch | `cf config get git.integration_branch`, only to fill the CI trigger branches (`main`, plus this value if set). Never bake it into the release skill. |
 | cf project | Does `cf` exist and does `project-documents/` exist? Decides whether the release skill keeps the cf steps. |
 | Frontmatter block | Enable the OPTIONAL cf block in ci.yml when `project-documents/` exists and its markdown files carry YAML frontmatter. Otherwise remove it. |
-| Fetch main | Enable the OPTIONAL `git fetch origin main:main` line when any test file reads `main` from the project's own checkout: `origin/main`, a `main..` range, or `--diff main` and similar ref arguments. A branch named `main` in a temporary repo the test creates itself (`git init -b main`) does not count. Tag builds go red without it. No such reference: remove it. Unsure: ask. |
+| Fetch main | Enable the OPTIONAL `git fetch origin main:main` line when any test file reads `main` from the project's own checkout: `origin/main`, a `main..` range, or `--diff main` and similar ref arguments. A branch named `main` in a temporary repo the test creates itself (`git init -b main`) does not count. Tag builds go red without it. No such reference: remove it. Unsure: enable it and say so. |
 
-Ask the user only about what is still unknown, plus the publish target, which is always asked. Present everything detected in one short list and let the user correct it before writing.
+Ask the user only about what is still unknown, plus the publish target when no existing workflow already publishes. Present everything detected in one short list and let the user correct it before writing.
 
 ## 2. Write ci.yml
 
@@ -99,11 +99,11 @@ description: Cut a <project> release — bump the version, update the changelog,
 
 # Release <project>
 
-Run from the repo root. Stop and report on any failed command; don't work around it.
+Run from the repo root. A failed command ends this attempt: never skip it or force past it. Get the actual error. If a local, reversible command fixes it, fix it and start the release again from step 1; otherwise report the error and stop.
 
 ## 1. Check cf state [cf]
 
-Run `cf next`. If it reports something unfinished (open review gate, unchecked tasks, failing check), stop and show it. Otherwise continue.
+Run `cf next`. If what it reports unfinished belongs to the work this release ships (its review has not passed, its tasks are unchecked, its check fails), finish it as the process says, then continue. If it belongs to other work, name it in the report and continue.
 
 ## 2. Merge [cf]
 
@@ -131,7 +131,7 @@ Pick the bump yourself, state the version and the reason in one line, and procee
 
 ## 5. Delete a failed release's tag [registry]
 
-A tag whose CI failed before publishing is replaced by this release, so remove it before tagging. Check the tag for the version you started from, with `gh run list --workflow ci.yml --branch <that tag> --json status,conclusion`. Skip this step if the tag does not exist or its run succeeded. If its run is still going, stop.
+A tag whose CI failed before publishing is replaced by this release, so remove it before tagging. Check the tag for the version you started from, with `gh run list --workflow ci.yml --branch <that tag> --json status,conclusion`. Skip this step if the tag does not exist or its run succeeded. If its run is still going, wait for it with the loop from the Watch CI step, then apply this step to the result.
 
 If its run failed or was cancelled, check <registry> first, using `<registry check command>` with that version:
 
@@ -172,4 +172,4 @@ Always stop the loop yourself when it resolves either way.
 
 ## 4. Report
 
-Print the two paths written, the detected values the user should double-check (version files, tag format), and the one-time manual step. If the integration branch was added to the CI triggers, say that it was copied in at generation time: if `git.integration_branch` changes later, the `branches:` lists in `ci.yml` must be updated by hand. Do not commit unless the user asks.
+Print the two paths written, the detected values the user should double-check (version files, tag format), and the one-time manual step. If the integration branch was added to the CI triggers, say that it was copied in at generation time: if `git.integration_branch` changes later, the `branches:` lists in `ci.yml` must be updated by hand. Commit the two files as `chore: add CI workflow and release skill`.

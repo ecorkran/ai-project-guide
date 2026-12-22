@@ -143,8 +143,8 @@ test can enforce over a rule someone must remember.
 #### Migrations & Maintenance
 
 - Always reversible migrations when possible
-- Test migrations on copy of production data
+- Test migrations against a database with realistic data (a fixture database is enough when no production copy is available)
 - Use IF NOT EXISTS for idempotent operations
 - Document breaking changes
-- Backup before structural changes
+- Structural changes to a production or shared database are the Project Manager's to run (BLOCKED: an action that cannot be undone); write the migration and its rollback, do not apply it there
 - Zero-downtime migrations with careful planning

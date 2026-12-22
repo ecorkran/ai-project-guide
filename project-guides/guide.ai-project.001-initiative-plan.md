@@ -13,7 +13,7 @@ dateUpdated: 20261207
 ---
 
 #### Summary
-This guide provides instructions for Phase 1: Initiative Plan. This phase takes the approved concept document and decomposes it into named initiatives — cohesive bodies of work that will each produce an architecture document and slice plan.
+This guide provides instructions for Phase 1: Initiative Plan. This phase takes the concept document and decomposes it into named initiatives — cohesive bodies of work that will each produce an architecture document and slice plan.
 
 The initiative plan is the fan-out point between "one project" and "many architectures." It bridges concept-level thinking (what capability areas exist) with architecture-level work (how each area is designed and sliced).
 

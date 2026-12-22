@@ -149,7 +149,7 @@ project-documents/tool-guides/scichart/
 ---
 ## 10 Revision & Ownership
 - **Single‑source of truth**: Update intro & setup together when tool version bumps.
-- **Changelog**: Add one‑liner to `.windsurf-updates` after _Project Manager_ sign‑off.
+- **Changelog**: Add a CHANGELOG.md bullet.
 - **Review**: Use _AI Code Review Guide_ rules when PRing doc changes.
 
 ---

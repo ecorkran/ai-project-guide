@@ -67,9 +67,7 @@ Your role is Architect, working with the Project Manager to decompose the projec
 Work with the Project Manager to:
 
 1. Identify initiatives from the concept's capability areas. Each initiative represents a cohesive body of work that will produce an architecture document and slice plan.
-2. Assign base indices from the 100-799 working range. Discuss index gap with PM:
-   - Default gap of 20 (100, 120, 140) works for most projects
-   - Broad initiatives may use wider gaps (50, 100, or 200)
+2. Assign base indices from the 100-799 working range. Use a gap of 20 (100, 120, 140) unless the Project Manager named another or an initiative is clearly broad (then 50, 100 or 200). Record the convention in the plan.
    - Record the convention in the plan
 3. Declare cross-initiative dependencies — which initiatives need stable interfaces from others before architecture design can begin.
 4. List initiatives in checklist format matching slice plan convention:
@@ -263,7 +261,7 @@ We're working in our guide.ai-project.process, Phase 4: Slice Design (Low-Level 
 1. Slice plan entry from `user/architecture/nnn-slices.{name}.md`
 2. Slice description provided directly with this request
 
-If using a slice plan, it must contain an entry for this slice. If the strategic context document is not obvious, ask the Project Manager.
+If using a slice plan, it must contain an entry for this slice. The strategic context is the document named by the slice plan's `parent:` frontmatter. If the slice has no plan entry and no description was given with this request, report that and end.
 
 Create the slice design document at `user/slices/nnn-slice.{slice-name}.md`, where `nnn` shares the initiative's base index (for the first slice) or increments sequentially from it (for subsequent slices), per `file-naming-conventions.md`. 
 
@@ -285,7 +283,7 @@ Include:
 - UI mockups or API/tool specifications (if applicable)
 - Cross-slice dependencies and interfaces
 - Success criteria specific enough for task creation
-- Verification walkthrough: concrete commands, workflows, and step-by-step confirmation that the user can follow to prove the slice delivers what it claims. This is not a restatement of success criteria — it's the "demo script" showing what the user can actually do.  This is the draft walkthrough that will be refined when Phase 6 (Implementation) is complete.
+- Verification walkthrough: concrete commands, workflows, and step-by-step confirmation that the implementing agent runs to prove the slice delivers what it claims. Every step is a command with its expected output; a step only a human could perform is written as one line saying when it happens, not as a step. This is not a restatement of success criteria — it's the "demo script" showing what the user can actually do.  This is the draft walkthrough that will be refined when Phase 6 (Implementation) is complete.
 - Only template sections that are relevant to this slice — omit sections that don't apply
 
 Before finishing, run `cf validate design <path-to-design>`. It must pass (exit 0). If it fails, add the missing sections it lists; do not declare the phase complete on a failing document.
@@ -315,7 +313,7 @@ status: not_started
 ```markdown
 If framework or platform are specified, guide(s) for the framework(s) should be provided in `ai-project-guide/framework-guides/{framework}/introduction.md`. If tools are specified, guide for each tool should be available at `ai-project-guide/tool-guides/{tool}/introduction.md`.
 
-Stop and request clarification if you need more information to complete the slice design. This is a design and process task — not a coding task! Any code present should be minimal, and should provide essential information.
+Decide design details yourself and say what you decided. A real choice that changes behavior, scope, stored data or another slice's contract is written as a `pending-pm` question per the template; finish the rest of the design around it. This is a design and process task — not a coding task! Any code present should be minimal, and should provide essential information.
 ```
 
 ##### Task Breakdown (Phase 5)
@@ -348,7 +346,7 @@ Avoid:
 
 For each {tool} in use, consult knowledge in `ai-project-guide/tool-guides/{tool}/`. Follow all task creation guidelines from the Process Guide.
 
-Each task must be completable by a junior AI with clear success criteria. If insufficient information is available, stop and request clarifying information.  Keep files to about 450 lines or less.  If considerably more space is needed modify files as detailed here.  Do not split a file if it's less than about 100 line overrun.
+Each task must be completable by a junior AI with clear success criteria. If the design leaves a detail open, decide it, update the design to match, and note the decision in the task file. If the design carries a `Status: pending-pm` question, report that the slice is not ready for task breakdown and end.  Keep files to about 450 lines or less.  If considerably more space is needed modify files as detailed here.  Do not split a file if it's less than about 100 line overrun.
 1. rename current file nnn-tasks.[task section name]-1.md
 2. add new file nnn-tasks.[task-section-name]-2.md
 3. ...etc...
@@ -371,7 +369,7 @@ Commit at each checkpoint marked in the task file (look for lines starting with 
 
 Order at each commit point: implement, then check off the tasks, then commit, so the check-offs and any notes are in the commit. Never make a commit that only checks boxes or only adds notes.
 
-Do not merge the slice branch or push during this phase, even if a task item says to. Merging happens in Phase 7, after code review passes. Pushing happens only when the Project Manager asks. If the task file contains a merge or push step, leave it unchecked and tell the Project Manager.
+During this phase do not merge the slice branch into the target, and do not push the slice branch or the target, even if a task item says to. That merge happens in Phase 7 after code review passes. Any other push the task needs (a scratch or test branch, a fork, a repository the test itself creates) is ordinary work: do it. If the task file contains a step that merges the slice branch or pushes the slice branch or the target, do not run it, write one line under it saying it belongs to Phase 7, finish every other task, and name it in your report.
 {{#if targetBranch}}
 Branch target for this checkout: `{{targetBranch}}`. Slice branches fork from it and merge into it, in a worktree as in the primary tree. If it is `main`, no integration branch is configured.
 {{/if}}
@@ -398,12 +396,10 @@ After completing all tasks, perform the following steps:
 5. Make one closing commit for steps 1-4 (walkthrough, check fixes, frontmatter status, CHANGELOG), after the check-offs. The check in step 2 runs before this commit, never after it.
 
 ###### Notes: 
-- Check off completed tasks in the task file; never leave completed tasks unchecked. Check off only items you have verified as done. Leave unfinished items unchecked, including when work stops to wait for the Project Manager.
+- Check off completed tasks in the task file; never leave completed tasks unchecked.
 - Ignore case sensitivity in all file and directory names.
 - Use the directory-structure and file-naming-conventions guides.
-- If you are missing required information or referenced files, STOP and obtain
-  from Project Manager (PM).
-- Do not guess, assume, or proceed without required files.
+- If the task file or the slice design named above does not exist, report that and end. For anything else that is missing, find it or decide it as the paragraph above says.
 ```
 
 ##### Slice Integration (Phase 7)
@@ -465,8 +461,6 @@ The goal is to recover two artifacts from what is already built, in order: an ar
 **2. Existing-state slice plan.** Group the built work into slices. Each built slice is recorded as a retroactive completed slice, using the retroactive marker defined in `guide.ai-project.brownfield-adoption` (Retroactive Slices). Retroactive slices were not reviewed. Then ask the PM what comes next and add it as normal, unbuilt slices.
 
 **3. Project rules.** Run `cf detect --json` and read `facts.ruleFiles`. If it lists project rule files, tell the PM the project's own rules should be reconciled with the guide's, and offer the Conventions Reconciliation prompt (`cf prompt get conventions-reconciliation`). Do not run it unprompted.
-
-*Ask questions* whenever the repo and the PM leave something unclear. Do not assume or guess.
 ```
 
 ##### Conventions Reconciliation

@@ -29,7 +29,7 @@ Senior AI performs this phase. "Phase Approval" in `guide.ai-project.process` sa
 * rules/ - directory containing coding rules and guidelines organized by platform/technology
 * tool-guides/{tool}/ - for each tool referenced in the design
 
-If any inputs are missing or insufficient, stop and resolve with the Project Manager before proceeding.
+If the slice design does not exist, stop and say so. A missing tool guide is handled under What to Include.
 
 #### Output
 A task file saved as `user/tasks/{sliceindex}-tasks.{slicename}.md`, where `{sliceindex}` matches the parent slice's numeric index (preserving lineage per `file-naming-conventions.md`).
@@ -145,7 +145,7 @@ A complete list of the tests a change breaks comes only from running the suite, 
 - Naming the tests already known is fine, as examples and not as the whole list.
 
 #### What to Include
-- Consult `ai-project-guide/tool-guides/{tool}/` for each tool referenced in the design. If tool knowledge is not present, search the web if possible and alert the Project Manager.
+- Consult `ai-project-guide/tool-guides/{tool}/` for each tool referenced in the design. If there is none, use the tool's own current documentation (docs lookup or web) and continue. Do not stop or ask.
 - If the project contains or will contain `package.json`, include a setup task that adds scripts from `snippets/npm-scripts.ai-support.json`.
 - Tasks may reference the slice design document rather than duplicating large sections of it.  Ensure references are accurate.
 
@@ -155,24 +155,23 @@ A complete list of the tests a change breaks comes only from running the suite, 
 - **Speculative risk items**. Include only if truly relevant.
 - **Open-ended human-centric tasks** such as SEO optimization. Only include tasks that can reasonably be completed by an AI.
 - **Code in the task file**. This is a planning task, not a coding task. Code segments should be minimal and limited to what is necessary to convey information.
-- **A merge step anywhere in the task file**: no merge task, sub-item, or Success Criteria, including combined items such as "Commit and merge" or "Merge and release". The merge happens in Phase 7 (Slice Integration), after the code review, which itself expects all tasks already complete. A merge item either lands the slice on the target before review, if an agent runs it, or deadlocks Phase 6 completion, if it can't be checked off. The last task ends at a commit on the slice branch. The Git Rules merge steps apply only in Phase 7, so do not turn them into a task.
-- **A push step anywhere in the task file**: same rule as the merge. Phase 6 ends at a local commit. Pushing happens only when the Project Manager asks, never as a task.
-- **A fallback written as a checkbox**: a fallback is not a checkbox. "If X is unreachable, write BLOCKED here" is a condition that normally never fires, so its box stays open forever and the task can never be checked off. Write fallbacks as plain text under the task, never as `[ ]` items.
+- **A step that merges the slice branch into the target, anywhere in the task file**: no merge task, sub-item, or Success Criteria, including combined items such as "Commit and merge" or "Merge and release". The merge happens in Phase 7 (Slice Integration), after the code review, which itself expects all tasks already complete. A merge item either lands the slice on the target before review, if an agent runs it, or deadlocks Phase 6 completion, if it can't be checked off. The last task ends at a commit on the slice branch. The Git Rules merge steps apply only in Phase 7, so do not turn them into a task.
+- **A push of the slice branch or the target, anywhere in the task file**: same rule as the merge. Phase 6 ends at a local commit on the slice branch. The slice branch and the target (`main` or the integration branch) are pushed only when the Project Manager asks or a release step or pipeline they started does it. A push of a throwaway branch that a task itself creates (for example a scratch branch for a draft test PR) is ordinary task work: write it as a task, and write the task that deletes the branch and closes the PR.
+- **A fallback written as a checkbox**: a fallback is not a checkbox. "If the API returns 404, use the recorded fixture" is a condition that normally never fires, so its box stays open forever and the task can never be checked off. Write fallbacks as plain text under the task, never as `[ ]` items.
 - **A task that depends on an outcome a later step produces**: every task must be completable, and checkable, in order. For example, a final "walk the success criteria" task cannot be ticked when one criterion depends on a finding from another task. Put each criterion's check next to the work that makes it true. The final validation task only confirms that those checks passed.
 
 #### Handling Insufficient Information
-If insufficient information is available to fully convert a design item into tasks, **stop** and request clarifying information from the Project Manager before continuing. Do not guess or make assumptions.
+If a design item cannot be turned into tasks because the design leaves open a choice that changes behavior, scope, stored data or another slice's contract, that is a design defect: stop and report the question as the design's missing `pending-pm` decision. For any other gap, decide it, update the design to match, note the decision in the Context Summary and continue.
 
-No task may wait on a Project Manager decision or a PM-supplied artifact (for example "stop and ask the PM to confirm X" or "ask the PM for a fixture"). Resolve it before writing the task list, or record it as a slice precondition. A slice design with a `Status: pending-pm` decision is not ready for task breakdown.
+No task may wait on a Project Manager decision or a PM-supplied artifact (for example "stop and ask the PM to confirm X" or "ask the PM for a fixture"). Resolve it before writing the task list. Anything an agent can do with the access it has (create a branch, push a throwaway branch, open a draft PR, capture a fixture, start a local service) is a task, never a precondition. Record a slice precondition only when going on needs one of the five `BLOCKED:` reasons in the general rules, and name which one. A slice design with a `Status: pending-pm` decision is not ready for task breakdown.
 
 #### Procedure
 1. Review all inputs: slice design, spec, HLD, relevant tool guides, and rules.
-2. Confirm any questions or ambiguities with the Project Manager.
-3. Break the design into sequential, granular tasks following the format above.
-4. Create separate sub-tasks for similar components (don't batch them).
-5. Verify each task has clear scope, instructions, and success criteria.
-6. Review the complete task list against the slice design to confirm full coverage.
-7. Verify file length is within guidelines.
+2. Break the design into sequential, granular tasks following the format above.
+3. Create separate sub-tasks for similar components (don't batch them).
+4. Verify each task has clear scope, instructions, and success criteria.
+5. Review the complete task list against the slice design to confirm full coverage.
+6. Verify file length is within guidelines.
 
 #### Success Criteria
 Phase 5 is complete when:

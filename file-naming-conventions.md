@@ -57,7 +57,7 @@ These files are managed by Context Forge and should not have project frontmatter
 
 ### Valid Status Values
 
-These five values are the only valid values for `status`, in frontmatter and in the inline `Status:` field on initiative and slice plan entries. Do not invent others. If none fits, ask the Project Manager.
+These five values are the only valid values for `status`, in frontmatter and in the inline `Status:` field on initiative and slice plan entries. Do not invent others. If none seems to fit, use the closest and say why in one line next to it.
 
 - `not_started` — work has not begun
 - `in_progress` — actively being worked on
@@ -161,7 +161,7 @@ status: not_started
 
 Body template and section schema: `project-guides/templates/slice-design.md`. Sections marked `<!-- required -->` there are enforced by `cf validate design`.
 
-Optional field, **Project Manager only**: `review: none` declares the slice review-exempt. When present, Context Forge clears every slice-scoped review gate (slice, tasks, code) for that slice. Agents must not add it, must not run `cf check --set-review-none`, and must not copy it from another slice design used as a format reference. See `guide.ai-project.004-slice-design`.
+Optional field `review: none`: see "Review gates" in `guide.ai-project.process`.
 
 #### tasks
 ```yaml
@@ -253,7 +253,7 @@ The filename prefix (`arch.`, `slice.`, `tasks.`, `slices.`) identifies document
 
 - **900-999**: Operational work not tied to an initiative. Two sub-ranges:
   - **900-989**: sequential operational work (maintenance, fixes, standalone reviews, analysis), numbered in order. The next index stops at 989 and never lands in 990-999.
-  - **990-999**: standing slices, long-lived containers that are reopened rather than completed. Assigned by hand, never as highest-existing + 1. 990 is the standing fixes slice; 991-999 are for a second standing slice if one grows too large.
+  - **990-999**: standing slices, long-lived containers that are reopened rather than completed. Assigned by name (990 is the standing fixes slice), never computed as highest-existing + 1. 990 is the standing fixes slice; 991-999 are for a second standing slice if one grows too large.
   - Only slices claim an index: a new sequential 9xx slice takes the next index in 900-989 that no 9xx slice uses. Analysis and standalone reviews are numbered separately in their own folders, so `941-analysis.x.md` does not make the next slice 942.
   - `user/slices/990-slice.standing-fixes.md`: the standing fixes slice (see `rules/fixes.md`)
   - `user/reviews/900-review.auth-module.md`: standalone review, no parent slice
@@ -588,7 +588,7 @@ The index structure provides a machine-readable project architecture. This enabl
 **900-999: Operational** → `user/reviews/`, `user/analysis/`, `user/slices/`, `user/tasks/`
 - Work not tied to an initiative: maintenance, fixes, ad-hoc reviews and audits, analysis
 - 900-989: sequential, numbered in order; never continues into 990-999. Only slices claim an index; analysis and standalone reviews are numbered within their own folders and claim nothing
-- 990-999: standing slices, assigned by hand (990 = standing fixes)
+- 990-999: standing slices, assigned by name (990 = standing fixes)
 - Slice-lineage reviews live at their parent slice's index in the 100-799 range
 - Example: `900-review.auth-module.md`, `901-analysis.async-boundaries.md`, `990-slice.standing-fixes.md`
 

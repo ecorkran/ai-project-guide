@@ -13,7 +13,7 @@ dateUpdated: 20261207
 ---
 
 #### Summary
-This guide provides instructions for Phase 4: Slice Design (Low-Level Design). This phase takes an approved slice from a slice plan and creates a detailed technical design that can be converted into implementable tasks. The slice design serves as the technical blueprint for Phase 5 (Task Breakdown) and Phase 6 (Implementation).
+This guide provides instructions for Phase 4: Slice Design (Low-Level Design). This phase takes a slice from a slice plan and creates a detailed technical design that can be converted into implementable tasks. The slice design serves as the technical blueprint for Phase 5 (Task Breakdown) and Phase 6 (Implementation).
 
 Slice designs are created for slices defined in either a project-level slice plan or an architecture-level slice plan. The process is the same; what varies is which documents provide context.
 
@@ -31,7 +31,7 @@ Slice design typically uses two levels of input:
   * Architecture-level slice plan (`user/architecture/nnn-slices.{name}.md`)
   * Slice description provided directly by the Project Manager
 
-The strategic context tells the agent *why this slice exists and how it relates to the whole*. The working input tells the agent *what this slice needs to deliver*. Both are typically needed; the strategic context may be skipped for simple or self-contained slices at the Project Manager's discretion.
+The strategic context tells the agent *why this slice exists and how it relates to the whole*. The working input tells the agent *what this slice needs to deliver*. Read the architecture document the slice plan names as its parent. A slice with no parent architecture (operational 9nn work) has none to read.
 
 **Additional inputs (as applicable):**
 * `guide.ai-project.process` (process guide)
@@ -98,7 +98,7 @@ cf validate design project-documents/user/slices/nnn-slice.{slice-name}.md
 
 It prints `PASS` or `FAIL` with the missing headings and exits non-zero on failure. It checks structure only; content quality is still the Design Review Checklist below.
 
-**`review: none` is a Project Manager decision, never an agent's.** Context Forge treats `review: none` in slice-design frontmatter as a review-exempt declaration: it unconditionally clears every slice-scoped review gate (slice review, task review, code review) for that slice. Agents must not add this field, must not run `cf check --set-review-none`, and must not carry it over when using an earlier slice design as a format reference. Write frontmatter from the template, not by copying a sibling document. If `cf next` reports that a review is required before proceeding, follow "Review gates" in `guide.ai-project.process`. Never edit frontmatter to clear a gate.
+`review: none` is covered under "Review gates" in `guide.ai-project.process`. Write frontmatter from the template, not by copying a sibling document.
 
 #### Slice Design Patterns
 
@@ -167,7 +167,7 @@ When depending on foundation work:
 #### Quality Assurance
 
 ##### Design Review Checklist
-Before approving a slice design:
+Before the design is complete:
 - [ ] Value is clearly articulated (user, developer, or architectural)
 - [ ] Technical scope is well-defined and bounded
 - [ ] Dependencies are identified and realistic

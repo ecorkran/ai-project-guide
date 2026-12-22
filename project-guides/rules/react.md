@@ -19,7 +19,7 @@ paths:
 
 #### React and Next.js Structure
 - Use App Router in `app/` (works for both React and Next.js projects)
-- **Authentication**: Don't implement auth from scratch - use established providers (Auth0, Clerk, etc.) or consult with PM first
+- **Authentication**: don't implement auth from scratch; use the provider the project already uses. If the project has none and one is needed, that is a `BLOCKED:` reason (credentials).
 - Use `.env` for secrets and configuration
 
 #### State Management
