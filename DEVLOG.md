@@ -13,7 +13,7 @@ Internal work log for ai-project-guide development. See `CHANGELOG.md` for relea
 
 ## 20261223
 
-**Session**: Fix pull requests (#55, unreleased)
+**Session**: Fix pull requests (v0.22.32, #55)
 
 ### Completed
 - Rules for `git.pull_requests: fixes`: work outside slices goes through a reviewed pull request that the agent merges. PM decision this session: the setting also authorizes pushing the target, `main` included, before branching and after committing the review file.

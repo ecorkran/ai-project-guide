@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.32] - 2026-12-23
+
 ### Added
 - `fixes.md`, `git.md`, `general.md`, process guide: rules for `git.pull_requests` (#55). When it is `fixes`, every code change outside a slice goes through a reviewed pull request, and the agent merges it once the review clears `workflow.review_threshold`. The setting authorizes the pushes and merge this needs, `main` included. `none`, the default, changes nothing, and a `cf` without the key counts as `none`. `all` is not supported yet.
 
