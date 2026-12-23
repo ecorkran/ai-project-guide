@@ -158,7 +158,7 @@ Slices are grouped under architectural initiatives, each with its own architectu
    1. **Review and revise.** The slice gets one or more rounds of code review, each followed by revisions. Reviews may be manual or automated (for example, squadron pipelines).
       - Each code-review round gets one commit on the slice branch: the review file, the response, and the fixes from that round. Do not commit fixes one finding at a time.
       - When a pipeline is running the slice, the pipeline starts each review and decides when review is done. Otherwise the agent that implemented the slice runs the review with the project's established review command, never its own read-through, and repeats rounds until the review passes.
-   2. **Merge.** After the code review has passed, merge the slice branch into the target per the Git Rules, `main` included, without waiting to be asked. The review is part of the named implementation, and so is this merge. Pushing `main` is not: that waits for a release or the Project Manager. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
+   2. **Merge.** After the code review has passed, merge the slice branch into the target per the Git Rules, `main` included, without waiting to be asked. The review is part of the named implementation, and so is this merge. Pushing `main` is not: that waits for a release, the Project Manager, or a fix pull request under `rules/fixes.md`. The merge may be done directly or as part of a release step (for example, a `/release` skill). Merging is never a Phase 6 task.
    3. **Close out.**
       - Verify that slice dependencies and interfaces work as expected.
       - Update project documentation and architecture understanding where applicable.
@@ -185,7 +185,7 @@ Projects use the same phases but differ in scope and entry point:
 - Phase 1 (Update initiative plan) → Phase 2 (Architecture: component doc) → Phase 3 (Slice Planning) → execute slices
 
 **Fixes** (any work committed as `fix:`):
-- Follow `rules/fixes.md`. A small fix is made and committed straight to the target branch, with no slice, task file or review. A fix that needs several steps becomes a task group in the project's standing fixes slice, committed at the group's `**Commit**:` markers, or once per group if it has none.
+- Follow `rules/fixes.md`. By default (`git.pull_requests` is `none`) a small fix is made and committed straight to the target branch, with no slice, task file or review. When it is `fixes`, every code change outside a slice goes through a reviewed pull request instead. A fix that needs several steps becomes a task group in the project's standing fixes slice, committed at the group's `**Commit**:` markers, or once per group if it has none.
 - **Creating the standing fixes slice** (once per project, the first time a fix needs tasks): use index 990 (reserved for standing slices; see `file-naming-conventions`), then add
   - `user/slices/990-slice.standing-fixes.md`: slice-design frontmatter with `status: in_progress` and `review: none`. Body: it is a permanent container for fixes and is never complete; unrelated fixes belong together; closed items may be reopened.
   - `user/tasks/990-tasks.standing-fixes.md`: tasks frontmatter, then one `## #{issue} {title}` checklist group per fix.

@@ -8,9 +8,10 @@ alwaysApply: true
 ### Git Rules
 
 #### Branch Naming
-A branch corresponds to one unit of work: slice implementation (Phase 6). Planning work (Phases 0–5: concept, initiative plan, architecture, slice plan, slice design, task breakdown, and reviews of those artifacts) does not get its own branch — it commits directly to the current integration target (see below). Fixes (work committed as `fix:`) do not get a branch either; they commit to the target per `fixes.md`.
+A branch corresponds to one unit of work: slice implementation (Phase 6). Planning work (Phases 0–5: concept, initiative plan, architecture, slice plan, slice design, task breakdown, and reviews of those artifacts) does not get its own branch — it commits directly to the current integration target (see below). Fixes and other code changes outside a slice do not get a branch either, and commit to the target per `fixes.md`, unless `git.pull_requests` is `fixes`.
 
 - **Slice work** → `{index}-slice.{name}`, where `{index}` is the slice's index and `{name}` is the document name without the `.md` extension.
+- **Work outside a slice, when `git.pull_requests` is `fixes`** → `{type}/{issue}-{name}`, where `{type}` is the commit type and `{name}` is a short kebab-case summary. Leave out `{issue}-` when there is no issue. Never use the slice form: `sq pr create` would pull in slice documents.
 
 ##### Integration branch
 A project may configure an **optional** integration branch that work forks from and merges into, instead of `main`. Read it with `cf config get git.integration_branch`. This key is optional and defaults to empty:
@@ -35,6 +36,8 @@ The target is a property of the config, never of the checkout. The branch you ha
 
 Before starting work:
 1. read `cf config get git.integration_branch`; call its value (or `main` if empty) the **target**
+
+**If starting a fix or other code change outside a slice:** follow `fixes.md`, which reads `git.pull_requests`. When it is `fixes`, the pushes of the target and the merge listed there are authorized. The push and merge limits under Phase 7 below are about slice branches and do not apply to them.
 
 **If committing planning work (Phases 0–5):**
 2. ensure you are on the target. Do not create or switch to a work branch. Commit directly.

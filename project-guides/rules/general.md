@@ -32,7 +32,7 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 A `BLOCKED:` line pauses the work on the Project Manager. Use it only when going on needs one of these:
 - spending money beyond what is already authorized
 - credentials or access you do not have
-- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge
+- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge. `git.pull_requests` set to `fixes` authorizes the pushes and the merge that `fixes.md` lists under Pull requests
 - an action that cannot be undone and destroys or publishes something: deleting data, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
 - a change of scope, or of another slice's or repo's contract
 

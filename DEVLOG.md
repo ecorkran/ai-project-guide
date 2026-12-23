@@ -2,12 +2,25 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261222
+dateUpdated: 20261223
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261223
+
+**Session**: Fix pull requests (#55, unreleased)
+
+### Completed
+- Rules for `git.pull_requests: fixes`: work outside slices goes through a reviewed pull request that the agent merges. PM decision this session: the setting also authorizes pushing the target, `main` included, before branching and after committing the review file.
+- #51 needed no change: f3a9001 already has the `pr-{number}` naming, and it matches squadron's code.
+
+### Pending
+- `all` mode waits on squadron, whose pipelines merge locally. The key itself is context-forge#155.
 
 ---
 

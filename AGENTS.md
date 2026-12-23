@@ -10,11 +10,25 @@
 
 A fix is any work that will be committed as `fix:`. Decide the commit type before starting. A fix, and a feature too small to be a slice, follow this instead of the slice workflow.
 
+Before starting, read `cf config get git.pull_requests`. An "Unknown config key" error means this `cf` predates the key: treat it as `none`. Any other error is a failure to fix, not a `none`.
+- `none`: commit to the target, as the bullets below say.
+- `fixes`: every code change outside a slice (fix, small feature, refactor) goes through a reviewed pull request, as **Pull requests** below says. Where a bullet says to commit to or work on the target, or says no branch or review, **Pull requests** replaces it. Docs, planning and release commits still go straight to the target.
+- `all`: not supported yet. Stop with an error that says so; do not treat it as `fixes`.
+
 - **Feature, not fix:** a fix restores intended behavior; new capability is a feature. A feature gets its own slice only when it is a vertical slice of functionality: it needs design, spans several components or steps, or changes a file or state format others depend on. Anything smaller (a new flag, a behavior change, a few dozen lines) takes the small path below and is committed as `feat: {summary}`, with no slice, branch, task file or review. Say which path in one line and start. Size alone never turns a fix into a feature.
 - **Small fix or small feature:** the issue, or the PM's request when there is no issue, is the spec. Write a test that fails for the reported reason (for a feature, a test of the new behavior), make the change, run format, lint, typecheck and the touched area's tests, then commit to the target as `fix: {summary}` or `feat: {summary}`, adding `Fixes #{n}` when an issue exists. No branch, task file or review.
 - **Fix that needs several steps:** add a task group titled with the issue number to the standing fixes task file (`9nn-tasks.standing-fixes.md`) and work it on the target, committing at the group's `**Commit**:` markers, or once per group if it has none. If the project has none, create it as the process guide describes under Fixes.
 - **Found while implementing a slice:** a bug in the slice's own code is part of the slice. For anything else, file an issue only if it is actually broken, or high severity and at least reasonably likely to occur. Otherwise leave it and continue.
 - No review unless the Project Manager asks.
+
+**Pull requests** (`git.pull_requests` is `fixes`). One pull request per fix; fixes that change the same code share one. The setting is the Project Manager's standing authorization for the pushes and the merge in these steps, `main` included. If there is no GitHub remote, or `gh` is missing or not signed in, stop with an error. Never fall back to a local merge.
+1. Bring the target level with the remote before branching: `git pull --no-rebase origin {target}`, then `git push origin {target}`. Otherwise its unpushed commits land in the pull request. If the push is refused, report the error; never force it.
+2. Branch from the target, named as the git rules say. Write the failing test, make the change, run the checks and commit, as above.
+3. Open the pull request against the target: `sq pr create --base {target}`, or push the branch and use `gh pr create`.
+4. Review it with `sq review pr {number} --post --inline`, or the project's own reviewer. Compare the review's verdict with `cf config get workflow.review_threshold`. Do not use the exit code: `sq` exits 0 for both PASS and CONCERNS.
+5. Fix the findings that are real, rerun the checks and push. If the verdict did not clear the threshold, review again and repeat. If it did, no second review is needed.
+6. Once CI, if there is any, is green, merge with a merge commit: `gh pr merge {number} --merge --delete-branch`. Then check out the target and `git pull --ff-only origin {target}`.
+7. If the review saved a file in the project, commit it on the target as `review: {summary}` and push the target. Do not commit it on the fix branch, where it would change the pull request after its review.
 
 ## Core Principles
 
@@ -43,7 +57,7 @@ The unit of work is what the Project Manager named, finished. Nothing less, noth
 A `BLOCKED:` line pauses the work on the Project Manager. Use it only when going on needs one of these:
 - spending money beyond what is already authorized
 - credentials or access you do not have
-- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge
+- a deploy, a release, or a push to `main` that nobody has authorized, or a merge into `main` other than a reviewed slice's Phase 7 merge. `git.pull_requests` set to `fixes` authorizes the pushes and the merge that `fixes.md` lists under Pull requests
 - an action that cannot be undone and destroys or publishes something: deleting data, a force-push, a published package, a message sent to people outside the project. Pushing a new branch that is not `main` or the target, opening a draft PR, or deleting a scratch branch you created are not this.
 - a change of scope, or of another slice's or repo's contract
 
@@ -124,9 +138,10 @@ hallucination trap.
 ## Git Rules
 
 ### Branch Naming
-A branch corresponds to one unit of work: slice implementation (Phase 6). Planning work (Phases 0–5: concept, initiative plan, architecture, slice plan, slice design, task breakdown, and reviews of those artifacts) does not get its own branch — it commits directly to the current integration target (see below). Fixes (work committed as `fix:`) do not get a branch either; they commit to the target per `fixes.md`.
+A branch corresponds to one unit of work: slice implementation (Phase 6). Planning work (Phases 0–5: concept, initiative plan, architecture, slice plan, slice design, task breakdown, and reviews of those artifacts) does not get its own branch — it commits directly to the current integration target (see below). Fixes and other code changes outside a slice do not get a branch either, and commit to the target per `fixes.md`, unless `git.pull_requests` is `fixes`.
 
 - **Slice work** → `{index}-slice.{name}`, where `{index}` is the slice's index and `{name}` is the document name without the `.md` extension.
+- **Work outside a slice, when `git.pull_requests` is `fixes`** → `{type}/{issue}-{name}`, where `{type}` is the commit type and `{name}` is a short kebab-case summary. Leave out `{issue}-` when there is no issue. Never use the slice form: `sq pr create` would pull in slice documents.
 
 #### Integration branch
 A project may configure an **optional** integration branch that work forks from and merges into, instead of `main`. Read it with `cf config get git.integration_branch`. This key is optional and defaults to empty:
@@ -151,6 +166,8 @@ The target is a property of the config, never of the checkout. The branch you ha
 
 Before starting work:
 1. read `cf config get git.integration_branch`; call its value (or `main` if empty) the **target**
+
+**If starting a fix or other code change outside a slice:** follow `fixes.md`, which reads `git.pull_requests`. When it is `fixes`, the pushes of the target and the merge listed there are authorized. The push and merge limits under Phase 7 below are about slice branches and do not apply to them.
 
 **If committing planning work (Phases 0–5):**
 2. ensure you are on the target. Do not create or switch to a work branch. Commit directly.
