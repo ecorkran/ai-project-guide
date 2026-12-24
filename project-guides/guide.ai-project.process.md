@@ -186,7 +186,7 @@ Projects use the same phases but differ in scope and entry point:
 - Phase 1 (Update initiative plan) → Phase 2 (Architecture: component doc) → Phase 3 (Slice Planning) → execute slices
 
 **Fixes** (any work committed as `fix:`):
-- Follow `rules/fixes.md`. By default (`git.pull_requests` is `none`) a small fix is made and committed straight to the target branch, with no slice, task file or review. When it is `fixes`, every code change outside a slice goes through a reviewed pull request instead. A fix that needs several steps becomes a task group in the project's standing fixes slice, committed at the group's `**Commit**:` markers, or once per group if it has none.
+- Follow `rules/fixes.md`. When `git.pull_requests` is `fixes` (the default in `cf` newer than 0.19.35), every code change outside a slice goes through a reviewed pull request. When it is `none`, a small fix is made and committed straight to the target branch, with no slice, task file or review. A fix that needs several steps becomes a task group in the project's standing fixes slice, committed at the group's `**Commit**:` markers, or once per group if it has none.
 - **Creating the standing fixes slice** (once per project, the first time a fix needs tasks): use index 990 (reserved for standing slices; see `file-naming-conventions`), then add
   - `user/slices/990-slice.standing-fixes.md`: slice-design frontmatter with `status: in_progress` and `review: none`. Body: it is a permanent container for fixes and is never complete; unrelated fixes belong together; closed items may be reopened.
   - `user/tasks/990-tasks.standing-fixes.md`: tasks frontmatter, then one `## #{issue} {title}` checklist group per fix.

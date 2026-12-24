@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Process guide: `fixes` is the default for `git.pull_requests` in `cf` newer than 0.19.35.
+
 ## [0.22.33] - 2026-12-24
 
 ### Changed
