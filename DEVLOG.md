@@ -18,9 +18,9 @@ Internal work log for ai-project-guide development. See `CHANGELOG.md` for relea
 ### Completed
 - context-forge#156 ran the `fixes` flow end to end. It showed two gaps, now covered in `fixes.md`: junk bodies from `sq pr create`, and merges refused by a branch ruleset.
 - Phase 7: the slice plan wins over a contradicting review finding (requested by squadron).
+- v0.22.34 (PR #56): the process guide states that `fixes` is the default in `cf` newer than 0.19.35. The approval, code owner and resolved-thread requirements on `main` are off. `sq review pr` refuses Markdown-only pull requests, so a separate agent reviewed this one.
 
 ### Pending
-- This repo's `main` still requires an approval, a code owner review and resolved threads, so an agent on the owner's account could not merge a fix pull request here. Relax that before setting `fixes` in this repo.
 - `all` mode (#55) still waits on squadron.
 
 ---
