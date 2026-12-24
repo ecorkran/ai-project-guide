@@ -3,8 +3,8 @@ docType: slice-plan
 parent: user/architecture/110-arch.schema-and-phases-update.md
 project: ai-project-guide
 dateCreated: 20260322
-dateUpdated: 20260324
-status: complete
+dateUpdated: 20261221
+status: in_progress
 ---
 
 # Slice Plan: Schema and Phases Update
@@ -18,6 +18,8 @@ status: complete
 This initiative standardizes YAML frontmatter schemas across all document types, aligns prompts and guides to a single canonical source, restructures the early project phases (Concept → Phase 0, new Initiative Plan → Phase 1), removes the legacy spec phase, and cleans up deprecated prompts.
 
 Four feature slices plus integration verification.
+
+Follow-up: Slice 114 adds a design-stage effort estimate to the canonical slice-design frontmatter and documents how scope changes update it.
 
 ## Foundation Work
 
@@ -40,6 +42,7 @@ None — this initiative modifies existing guide and reference documents. No new
 2. [x] **(112) Analysis Skill Extraction** — [112-slice.analysis-skill-extraction.md](../slices/112-slice.analysis-skill-extraction.md). Extract the five analysis prompts from `prompt.ai-project.system.md` into a single combined `/analyze` skill at `project-guides/skills/analyze/SKILL.md`. Update `setup-ide` to copy skills to `.claude/skills/` during IDE setup. Retain analysis context profiles in the prompt file (lightweight, needed by cf). Dependencies: [111]. Risk: Low. Effort: 2/5
 
 3. [x] **(110) YAML Schema Standardization** — [110-slice.yaml-schema-standardization.md](../slices/110-slice.yaml-schema-standardization.md). Create canonical per-docType schema definitions in file-naming-conventions.md (including new `initiative-plan` docType from slice 111), align all guide and prompt YAML examples to reference the canonical source, add `aiModel` common optional field, promote `project` and `status` to universal required fields, formalize valid status values. Dependencies: [111] (phase renumbering should land first to avoid editing renamed files twice). Risk: Medium (wide surface area across many files). Effort: 3/5
+4. [ ] **(114) Slice Design Effort Metadata** — [114-slice.slice-design-effort-metadata.md](../slices/114-slice.slice-design-effort-metadata.md). Add the design-stage `effort` estimate to the canonical slice-design schema and template, and document initial estimates and scope-change updates in guide 004. Dependencies: [110]. Risk: Low. Effort: 1/5
 
 ## Integration Work
 

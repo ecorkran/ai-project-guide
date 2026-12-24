@@ -9,7 +9,7 @@ dependsOn:
   - guide.ai-project.process.md
   - guide.ai-project.003-slice-planning.md
 dateCreated: 20250101
-dateUpdated: 20261207
+dateUpdated: 20261221
 ---
 
 #### Summary
@@ -75,6 +75,11 @@ The design should bridge the gap between high-level architecture and concrete ta
 
 ##### Edge Cases Go in Test Cases
 The design's prose covers the main path and real decisions only. An edge case of behavior the design decides goes in `### Test Cases` (under Success Criteria) as one line: the case and the expected result. List only cases that happen in normal use or that would lose or corrupt data; skip unlikely ones. This applies to review findings too: resolve an edge-case finding with a line, not a paragraph.
+
+##### Effort Estimate and Scope Changes
+When writing the design, set the required `effort` frontmatter field to an integer from 1 to 5 on the slice-plan relative-effort scale. It is the design author's estimate of the design's current scope; replace the example value in the template.
+
+At any later revision—including design review, task breakdown, or code review—if planned work is added, removed, or materially changed, update `effort` in the slice-design frontmatter. Do not change the slice plan's `Effort:` estimate; it records the earlier plan-stage estimate. If a revision only clarifies or edits wording without changing scope, leave `effort` unchanged. Existing designs do not need a bulk update; add the field when a scope-changing revision is made.
 
 #### Slice Design Structure
 
