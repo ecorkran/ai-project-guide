@@ -1,5 +1,2 @@
 [rules]
 exclude = "csharp.md,dart.md,electron.md,flutter.md,react.md,sql.md,typescript.md"
-
-[git]
-pull_requests = "fixes"
