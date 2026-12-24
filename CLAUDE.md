@@ -34,10 +34,10 @@ Before starting, read `cf config get git.pull_requests`. An "Unknown config key"
 **Pull requests** (`git.pull_requests` is `fixes`). One pull request per fix; fixes that change the same code share one. The setting is the Project Manager's standing authorization for the pushes and the merge in these steps, `main` included. If there is no GitHub remote, or `gh` is missing or not signed in, stop with an error. Never fall back to a local merge.
 1. Bring the target level with the remote before branching: `git pull --no-rebase origin {target}`, then `git push origin {target}`. Otherwise its unpushed commits land in the pull request. If the push is refused, report the error; never force it.
 2. Branch from the target, named as the git rules say. Write the failing test, make the change, run the checks and commit, as above.
-3. Open the pull request against the target: `sq pr create --base {target}`, or push the branch and use `gh pr create`.
+3. Open the pull request against the target: push the branch and use `gh pr create --base {target}` with a body you wrote. `sq pr create --base {target}` also works when `sq --version` is newer than 0.26.1; do not use it on a fix branch before that, because it can publish model chatter as the body (squadron#427).
 4. Review it with `sq review pr {number} --post --inline`, or the project's own reviewer. Compare the review's verdict with `cf config get workflow.review_threshold`. Do not use the exit code: `sq` exits 0 for both PASS and CONCERNS.
 5. Fix the findings that are real, rerun the checks and push. If the verdict did not clear the threshold, review again and repeat. If it did, no second review is needed.
-6. Once CI, if there is any, is green, merge with a merge commit: `gh pr merge {number} --merge --delete-branch`. Then check out the target and `git pull --ff-only origin {target}`.
+6. Once CI, if there is any, is green, merge with a merge commit: `gh pr merge {number} --merge --delete-branch`. Then check out the target and `git pull --ff-only origin {target}`. If GitHub refuses the merge, leave the pull request open and report the rule that blocked it. Never use `--admin`, and never change the repo's rules to get past it.
 7. If the review saved a file in the project, commit it on the target as `review: {summary}` and push the target. Do not commit it on the fix branch, where it would change the pull request after its review.
 
 ## Core Principles
