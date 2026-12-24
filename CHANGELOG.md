@@ -12,8 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.33] - 2026-12-24
+
 ### Changed
 - Process guide, Phase 7: the slice design and task file win when a code review finding contradicts them. The code stays as planned and the finding is answered `intended`, quoting the line.
+- `fixes.md`: open a fix pull request with `gh pr create` and a body the agent wrote. `sq pr create` is only for squadron newer than 0.26.1, because older versions can publish model chatter as the body (squadron#427).
+- `fixes.md`: when GitHub refuses the merge, the agent leaves the pull request open and reports the rule that blocked it. It never uses `--admin` or changes the repo's rules.
 
 ## [0.22.32] - 2026-12-23
 

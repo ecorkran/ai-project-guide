@@ -2,12 +2,26 @@
 docType: devlog
 project: ai-project-guide
 dateCreated: 20260121
-dateUpdated: 20261223
+dateUpdated: 20261224
 ---
 
 # Development Log
 
 Internal work log for ai-project-guide development. See `CHANGELOG.md` for release notes.
+
+---
+
+## 20261224
+
+**Session**: First run of the fix pull request flow (v0.22.33)
+
+### Completed
+- context-forge#156 ran the `fixes` flow end to end. It showed two gaps, now covered in `fixes.md`: junk bodies from `sq pr create`, and merges refused by a branch ruleset.
+- Phase 7: the slice plan wins over a contradicting review finding (requested by squadron).
+
+### Pending
+- This repo's `main` still requires an approval, a code owner review and resolved threads, so an agent on the owner's account could not merge a fix pull request here. Relax that before setting `fixes` in this repo.
+- `all` mode (#55) still waits on squadron.
 
 ---
 
