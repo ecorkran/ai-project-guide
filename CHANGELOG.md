@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Process guide, Phase 7: the slice design and task file win when a code review finding contradicts them. The code stays as planned and the finding is answered `intended`, quoting the line.
+
 ## [0.22.32] - 2026-12-23
 
 ### Added
